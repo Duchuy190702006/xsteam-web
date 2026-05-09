@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chi tiết Game - xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .detail-container { max-width: 1150px; margin: 40px auto; color: #c7d5e0; display: flex; gap: 30px; }
+        .detail-main { flex: 2.5; }
+        .detail-sidebar { flex: 1; }
+        .game-title { font-size: 32px; color: #fff; margin-top: 0; margin-bottom: 20px; }
+        
+        /* Style cho bộ sưu tập Ảnh/Video */
+        .media-gallery { background: #000; padding: 10px; border-radius: 4px; box-shadow: 0 4px 15px rgba(0,0,0,0.6); margin-bottom: 20px; }
+        .main-media-container { width: 100%; aspect-ratio: 16/9; background: #000; margin-bottom: 10px; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+        .main-media-container img, .main-media-container iframe { width: 100%; height: 100%; border: none; object-fit: contain; }
+        .thumbnail-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 5px; scrollbar-width: thin; scrollbar-color: #3a4a58 transparent; }
+        .thumbnail-strip::-webkit-scrollbar { height: 6px; }
+        .thumbnail-strip::-webkit-scrollbar-thumb { background: #3a4a58; border-radius: 3px; }
+        .media-thumb { width: 116px; height: 65px; flex-shrink: 0; cursor: pointer; border: 2px solid transparent; opacity: 0.5; transition: all 0.2s ease; position: relative; }
+        .media-thumb img { width: 100%; height: 100%; object-fit: cover; }
+        .media-thumb:hover { opacity: 1; border-color: #66c0f4; }
+        .media-thumb.active { opacity: 1; border-color: #fff; }
+        .play-icon-overlay { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 32px; height: 32px; background: rgba(0,0,0,0.7); border-radius: 50%; display: flex; align-items: center; justify-content: center; pointer-events: none; }
+        .play-icon-overlay::after { content: ''; border-top: 8px solid transparent; border-bottom: 8px solid transparent; border-left: 12px solid #fff; margin-left: 4px; }
+
+        .buy-box { background: linear-gradient(135deg, #1f2b36, #16212d); padding: 25px; border-radius: 4px; margin-bottom: 30px; position: relative; box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
+        .buy-box h2 { margin-top: 0; color: #fff; font-size: 20px; font-weight: normal; }
+        .action-row { display: flex; justify-content: space-between; align-items: flex-end; margin-top: 20px; }
+        .price { font-size: 26px; color: #fff; }
+        .btn-play { background: linear-gradient(90deg, #75b022 5%, #588a1b 95%); color: #d2efa9; padding: 12px 30px; border-radius: 2px; font-size: 16px; font-weight: bold; border: none; cursor: pointer; text-transform: uppercase; transition: transform 0.2s; }
+        .btn-play:hover { background: linear-gradient(90deg, #8ed629 5%, #6aa621 95%); color: #fff; transform: scale(1.02); }
+        .desc-box { line-height: 1.6; color: #acb2b8; font-size: 15px; margin-bottom: 30px; }
+        .info-box { background: rgba(0,0,0,0.2); padding: 15px; border-radius: 3px; }
+        .info-box img { width: 100%; border-radius: 3px; margin-bottom: 15px; }
+        .info-row { display: flex; justify-content: space-between; margin-bottom: 10px; font-size: 13px; border-bottom: 1px solid rgba(255,255,255,0.05); padding-bottom: 5px; }
+        .info-label { color: #556772; }
+        .info-val { color: #66c0f4; text-align: right; width: 60%; }
+        .sys-req { background: rgba(0,0,0,0.2); padding: 20px; border-radius: 4px; }
+        .sys-req h3 { color: #66c0f4; border-bottom: 1px solid #2a475e; padding-bottom: 10px; margin-top: 0; }
+        .sys-req-container { display: flex; gap: 20px; margin-top: 15px; }
+        .sys-req-col { flex: 1; font-size: 14px; line-height: 1.6; color: #acb2b8; }
+        .sys-req-col strong { color: #8f98a0; }
+    </style>
+</head>
+<body>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+            <div class="header-actions">
+                <div class="cart-container" id="cartContainer">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="index.htm" class="install-button">Trở về Cửa hàng</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="detail-container" id="detailContent">
+        <h2 style="color: white; text-align: center; width: 100%;">Đang tải thông tin...</h2>
+    </div>
+
+    <footer class="main-footer">
+        <div class="nav-content">
+            <div class="footer-rule"></div>
+            <div class="footer-text">
+                <p>&copy; 2024 xsteam. Mọi quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Giỏ Hàng -->
+    <div id="cartModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-modal" id="closeCartBtn">&times;</span>
+            <h2 class="modal-title">Giỏ hàng của bạn</h2>
+            <div id="cartItemsContainer" style="margin-top: 20px; max-height: 300px; overflow-y: auto;">
+            </div>
+            <div id="cartEmptyMsg" style="text-align: center; color: #8f98a0; margin: 20px 0; display: none;">Giỏ hàng trống</div>
+            <div style="text-align: right; margin-top: 20px; border-top: 1px solid #2a475e; padding-top: 15px;">
+                <button class="btn-buy" onclick="alert('Tính năng thanh toán đang phát triển!')">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Logic Giỏ Hàng ---
+        let cart = JSON.parse(localStorage.getItem('xsteam_cart')) || [];
+
+        window.showToast = function(message, type = 'success') {
+            let container = document.getElementById('toast-container');
+            if (!container) {
+                container = document.createElement('div');
+                container.id = 'toast-container';
+                document.body.appendChild(container);
+            }
+            const toast = document.createElement('div');
+            toast.className = `toast ${type === 'error' ? 'toast-error' : ''}`;
+            toast.innerHTML = message;
+            container.appendChild(toast);
+
+            setTimeout(() => {
+                toast.classList.add('hiding');
+                toast.addEventListener('transitionend', () => toast.remove());
+            }, 3000);
+        };
+
+        window.addToCart = function(id, title) {
+            if (!cart.some(item => item.id === id)) {
+                cart.push({ id, title });
+                localStorage.setItem('xsteam_cart', JSON.stringify(cart));
+                updateCartCount();
+                showToast(`Đã thêm <strong>${title}</strong> vào giỏ hàng!`, 'success');
+            } else {
+                showToast(`<strong>${title}</strong> đã có trong giỏ hàng!`, 'error');
+            }
+        };
+        function updateCartCount() {
+            const countEl = document.getElementById('cartCount');
+            if (countEl) {
+                countEl.textContent = cart.length;
+                countEl.style.display = cart.length > 0 ? 'inline-block' : 'none';
+            }
+        }
+        updateCartCount();
+
+        window.renderCartItems = function() {
+            const container = document.getElementById('cartItemsContainer');
+            const emptyMsg = document.getElementById('cartEmptyMsg');
+            if (!container || !emptyMsg) return;
+            
+            container.innerHTML = '';
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+            } else {
+                emptyMsg.style.display = 'none';
+                cart.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+                        <span class="cart-item-title">${item.title}</span>
+                        <span class="remove-cart-item" onclick="removeFromCart(${index})">Xóa</span>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+        };
+
+        window.removeFromCart = function(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('xsteam_cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCartItems();
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // Tạm thời sử dụng lại kho dữ liệu 22 game để hiển thị chi tiết
+            const localGamesDatabase = [
+                { id: "1", title: "Outworld Station", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1142710/capsule_231x87.jpg", rating: "Rất tích cực (12.450)", description: "Xây dựng và quản lý trạm không gian độc đáo của riêng bạn. Khám phá các hành tinh bí ẩn và thu thập tài nguyên quý giá trong thiên hà.", tags: ["Tự động hóa", "Vũ trụ", "Xây thành", "Mô phỏng"], platforms: ["Windows PC"], finalPrice: "199.000đ", screenshots: ["https://lootlevelchill.com/wp-content/uploads/2025/04/Outworld-Station.webp", "https://images.steamusercontent.com/ugc/11310725552437246059/DF325B2975DF8E0EC753ABDECEC98FB2871A5FCD/?imw=1024&&ima=fit&impolicy=Letterbox&imcolor=%23000000&letterbox=false", "https://hot.game/uploads/media/slide_game/0002/94/543ec7bbff1eac28eadf0d8735f1b48f6fc71cc9.jpeg"] },
+                { id: "2", title: "Adorable Adventures", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/capsule_231x87.jpg", rating: "Cực kỳ tích cực (540.210)", description: "Một cuộc phiêu lưu nhẹ nhàng, đầy màu sắc với những nhân vật cực kỳ dễ thương. Hãy thư giãn và tận hưởng thế giới bình yên này.", tags: ["Khám phá", "Thư giãn", "Giàu màu sắc", "Dễ thương"], platforms: ["Windows PC"], finalPrice: "360.000đ", screenshots: ["https://www.allkeyshop.com/blog/wp-content/uploads/Adorable-Adventures-1.webp", "https://lootlevelchill.com/wp-content/uploads/2026/04/Adorable-Adventures-3.webp", "https://sm.ign.com/t/ign_pk/video/a/adorable-a/adorable-adventures-official-demo-trailer_b1dt.1280.png"] },
+                { id: "3", title: "Farming Simulator 25", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2300320/5e70c9e0c96fd0bec13d1f25faa46bd709a19b8b/capsule_616x353.jpg?t=1775646645", rating: "Rất tích cực (34.495)", description: "Trải nghiệm cuộc sống nông trại chân thực với đồ họa cải tiến, chu kỳ thời tiết và nhiều loại máy móc nông nghiệp tiên tiến mới.", tags: ["Mô phỏng", "Mô phỏng nông trại", "Thực tế"], platforms: ["Windows PC"], finalPrice: "570.000đ", screenshots: ["https://ccdn.g-portal.com/original_webp_FS_25_early_access_weekend_news_header_ac302257b5.webp", "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/ss_2e1abd0476a2c8dc282dc57088ab80657718c1a5.1920x1080.jpg?t=1749803684", "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3450870/ss_87f4cc5f8f3ecdb94343a046597de22f520591da.1920x1080.jpg?t=1764249659"] },
+                { id: "4", title: "Cyberpunk 2077", thumb: "https://gaming-cdn.com/images/products/14769/orig/cyberpunk-2077-ultimate-edition-ultimate-edition-pc-game-gog-com-cover.jpg?v=1748447646", rating: "Rất tích cực (567.890)", description: "Trở thành lính đánh thuê cyberpunk tại Night City, siêu đô thị cuồng loạn vì quyền lực, sự quyến rũ và thay đổi cơ thể.", tags: ["Hành động", "Nhập vai", "Viễn tưởng"], platforms: ["Windows PC"], finalPrice: "495.000đ", screenshots: ["https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/644eb087007768417a847e52c38eeaf34b57fd12/page_bg_raw.jpg?t=1769690377"], trailer: "https://www.youtube.com/embed/qIcTM8WXFjk" },
+                { id: "5", title: "Elden Ring", thumb: "https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/YMUoJUYNX0xWk6eTKuZLr5Iw.jpg", rating: "Cực kỳ tích cực (450.120)", description: "Vùng đất Lands Between đang chờ bạn khám phá. Trở thành Elden Lord trong tựa game hành động nhập vai thế giới mở đỉnh cao.", tags: ["Nhập vai", "Khó", "Thế giới mở"], platforms: ["Windows PC", "PlayStation"], finalPrice: "559.000đ", screenshots: ["https://i0.wp.com/thegemsbok.com/wp-content/uploads/2022/04/Elden-Ring-screenshot-with-draconic-tree-sentinel.png?fit=722%2C406&ssl=1", "https://cdn.mos.cms.futurecdn.net/x8fMCApSTNBCL6RUnA9ZwP.jpg", "https://cdn.tgdd.vn/GameApp/4/273501/Screentshots/elden-ring-tro-thanh-chua-te-elden-o-vung-dat-giua-02-03-2022-0.jpg"], trailer: "https://www.youtube.com/embed/E3Huy2cdih0" },
+                { id: "6", title: "Baldur's Gate 3", thumb: "https://images.wallpapersden.com/image/download/baldur-s-gate-3-gaming-poster_bmVuZmyUmZqaraWkpJRobWllrWdma2U.jpg", rating: "Cực kỳ tích cực (520.400)", description: "Tập hợp nhóm của bạn và quay trở lại Forgotten Realms trong câu chuyện về tình đồng đội, sự phản bội, sự hy sinh và sinh tồn.", tags: ["Nhập vai", "Cốt truyện", "Chiến thuật"], platforms: ["Windows PC"], finalPrice: "891.000đ", screenshots: ["https://sm.pcmag.com/pcmag_au/photo/default/01u6e0flowo77jd3c3p4vaf-18_r766.jpg", "https://images.rpgsite.net/image/da49c9a1/127710/original/baldurs-gate-3-2023-08-12-zakrug.jpg", "https://cellphones.com.vn/sforum/wp-content/uploads/2023/09/lam-nhai-trang-tron-baldur-s-gate-3-lieu-cac-phap-su-trung-hoa-co-nhung-tay-thumb.jpg"] },
+                { id: "7", title: "Hogwarts Legacy", thumb: "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/72ce0a17215521a167c3da579db4cc48a2f7a52eacc81ad985ba20fd6817fdc2", rating: "Rất tích cực (210.800)", description: "Trải nghiệm thế giới phép thuật thế kỷ 19. Trở thành một học sinh nắm giữ chìa khóa của một bí mật cổ xưa đe dọa xé toạc thế giới phù thủy.", tags: ["Phép thuật", "Nhập vai", "Phiêu lưu"], platforms: ["Windows PC"], finalPrice: "630.000đ", screenshots: ["https://c4.wallpaperflare.com/wallpaper/114/480/872/hogwarts-legacy-hogwarts-harry-potter-video-game-art-screen-shot-hd-wallpaper-preview.jpg"], trailer: "https://www.youtube.com/embed/BtyBjOW8sGY" },
+                { id: "8", title: "Grand Theft Auto V", thumb: "https://cellphones.com.vn/sforum/wp-content/uploads/2021/07/gta-5-5.png", rating: "Rất tích cực (1.200.000)", description: "Khám phá Los Santos và Quận Blaine trong trải nghiệm thế giới mở đỉnh cao của Rockstar Games.", tags: ["Thế giới mở", "Hành động", "Nhiều người chơi"], platforms: ["Windows PC", "PlayStation"], finalPrice: "129.500đ", screenshots: ["https://cdn-media.sforum.vn/storage/app/media/ctv_seo4/s/ma-cheat-gta-5-1.jpg", "https://softbuzz.net/wp-content/uploads/2021/02/Diem-noi-bat-cua-GTA-5.jpg", "https://cdn.shopify.com/s/files/1/0556/5795/5430/articles/GTA-Online-Skyline-scaled.jpg?v=1712930007"], trailer: "https://www.youtube.com/embed/QkkoHAzjnUs" },
+                { id: "9", title: "Red Dead Redemption 2", thumb: "https://kamikey.com/wp-content/uploads/2025/01/red-dead-redemtion-2.jpg", rating: "Cực kỳ tích cực (400.500)", description: "Bản hùng ca về cuộc sống ở nước Mỹ thời kỳ sơ khai của những kẻ ngoài vòng pháp luật. Trải nghiệm thế giới mở chân thực.", tags: ["Viễn Tây", "Cốt truyện", "Thế giới mở"], platforms: ["Windows PC", "PlayStation"], finalPrice: "330.000đ", screenshots: ["https://external-preview.redd.it/the-making-of-rockstar-games-red-dead-redemption-2-v0-tdn-WALy_ZAFtWxbyZ_LvWt-jMjD7aQpxFQ8plTRmP8.jpg?auto=webp&s=d8f4ae317cea4d7d5e24a3f71e502cf444fb2e61"], trailer: "https://www.youtube.com/embed/eaW0tYpxyp0" },
+                { id: "10", title: "Sekiro: Shadows Die Twice", thumb: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg?t=1762888662", rating: "Cực kỳ tích cực (150.200)", description: "Hóa thân thành 'sói một tay' và đối đầu với những kẻ thù tàn bạo trong Nhật Bản thời Sengoku.", tags: ["Khó", "Hành động", "Ninja"], platforms: ["Windows PC"], finalPrice: "645.000đ", screenshots: ["https://kamikey.com/wp-content/uploads/2025/01/Sekiro-Shadows-Die-Twice-5.jpg", "https://www.activision.com/content/dam/atvi/activision/atvi-touchui/activision/games/game-details/sekiro/shadows-die-twice/sekiro-hero.jpg", "https://www.gamereactor.eu/media/80/sekiro_2788033b.jpg"] },
+                { id: "11", title: "Black Myth: Wukong", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg", rating: "Áp đảo tích cực (540.231)", description: "Tựa game nhập vai hành động dựa trên Tây Du Ký. Đối mặt với những kẻ thù mạnh mẽ và khám phá thế giới thần thoại phương Đông.", tags: ["Hành động", "Nhập vai", "Thần thoại", "Souls-like"], platforms: ["Windows PC", "PlayStation"], finalPrice: "1.299.000đ", screenshots: ["https://motionbgs.com/media/6470/black-myth-wukong.jpg", "https://cdn.dlcompare.com/others_jpg/upload/news/image/ban-mo-rong-black-myth-wukong-se-8d5ba4bd-image-45791a4a1.jpg.webp", "https://gamelade.vn/wp-content/uploads/2025/02/black-myth-wukong-main-character_11zon.jpg"], trailer: "https://www.youtube.com/embed/nOjsGkX1Ruo" },
+                { id: "12", title: "God of War Ragnarök", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg", rating: "Rất tích cực (42.150)", description: "Cùng Kratos và Atreus dấn thân vào một hành trình sử thi hoành tráng để tìm kiếm câu trả lời trước khi Ragnarök ập đến.", tags: ["Hành động", "Phiêu lưu", "Thần thoại", "Cốt truyện"], platforms: ["Windows PC", "PlayStation"], finalPrice: "1.499.000đ", screenshots: ["https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2974340/ss_95767d534cd821e4028f3f00efc4b869206f646b.1920x1080.jpg?t=1750949590", "https://static0.gamerantimages.com/wordpress/wp-content/uploads/2022/10/god-of-war-ragnarok-snow-area.jpg", "https://sm.mashable.com/mashable_in/article/g/god-of-war/god-of-war-ragnarok-plays-it-safe-by-playing-the-hits_z94b.jpg"] },
+                { id: "13", title: "Ghost of Tsushima DIRECTOR'S CUT", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg", rating: "Rất tích cực (34.000)", description: "Trở thành Jin Sakai, một Samurai kiên cường bảo vệ đảo Tsushima khỏi cuộc xâm lược của quân Mông Cổ.", tags: ["Hành động", "Phiêu lưu", "Thế giới mở"], platforms: ["Windows PC", "PlayStation"], finalPrice: "1.490.000đ", screenshots: ["https://kamikey.com/wp-content/uploads/2025/01/ghosts-of-tsushima-3.jpg", "https://file.hstatic.net/200000876749/file/dia_game_ghost_of_tsushima_director_cut_ps5_us_2693ac1970434e5e844df8ca44edd287_1024x1024.jpg", "https://cdn2.unrealengine.com/egs-ghostoftsushima-suckerpunchproductions-g1a-00-1920x1080-2ed0a8390056.jpg?resize=1&w=480&h=270&quality=medium"] },
+                { id: "14", title: "The Witcher 3: Wild Hunt", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg", rating: "Áp đảo tích cực (700.500)", description: "Vào vai thợ săn quái vật Geralt xứ Rivia trong một thế giới mở khổng lồ đầy rẫy hiểm nguy và bí ẩn.", tags: ["Thế giới mở", "Nhập vai"], platforms: ["Windows PC"], finalPrice: "800.000đ", screenshots: ["https://www.thewitcher.com/_next/image?url=%2F_next%2Fstatic%2Fmedia%2F1.4c59601c.jpg&w=3840&q=75", "https://i.guim.co.uk/img/static/sys-images/Guardian/Pix/pictures/2015/5/13/1431520130189/8bfad8ae-5a24-4617-988e-ccafee83324f-1020x612.jpeg?width=700&quality=85&auto=format&fit=max&s=8a7d3e78ea1329d9442f2b175bc7eb14", "https://cdn.arstechnica.net/wp-content/uploads/2015/05/witcher3-2015-05-26-11-05-35-05.jpg"] },
+                { id: "15", title: "Horizon Zero Dawn Complete Edition", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1151640/header.jpg", rating: "Rất tích cực (95.000)", description: "Khám phá một thế giới hậu tận thế rực rỡ, nơi máy móc khổng lồ thống trị Trái đất.", tags: ["Thế giới mở", "Hành động"], platforms: ["Windows PC", "PlayStation"], finalPrice: "1.150.000đ", screenshots: ["https://images-na.ssl-images-amazon.com/images/I/81yFMsUsrcS.jpg", "https://kamikey.com/wp-content/uploads/2025/01/Horizon-Zero-Dawn%E2%84%A2-Complete-Edition-2.jpg", "https://www.cgmagonline.com/wp-content/uploads/2020/08/auto-draft-379.jpg"] },
+                { id: "16", title: "Marvel’s Spider-Man Remastered", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg", rating: "Áp đảo tích cực (65.200)", description: "Đu tơ qua các tòa nhà tại New York và chiến đấu chống lại tội phạm trong vai Peter Parker.", tags: ["Siêu anh hùng", "Hành động"], platforms: ["Windows PC", "PlayStation"], finalPrice: "1.399.000đ", screenshots: ["https://rog.asus.com/media/169630374780.jpg", "https://hoanghamobile.com/tin-tuc/wp-content/uploads/2024/05/spider-man-1.jpg", "https://static.voidu.com/cdn-cgi/image/format=webp,fit=cover,width=891,height=497/images/thumbs/0146165_marvels-spider-man-remastered-tr.jpeg"] },
+                { id: "17", title: "Persona 5 Royal", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg", rating: "Áp đảo tích cực (40.500)", description: "Đeo mặt nạ lên và gia nhập Phantom Thieves of Hearts để đánh cắp những ham muốn thối nát, giải cứu xã hội.", tags: ["Nhập vai", "Anime"], platforms: ["Windows PC"], finalPrice: "1.490.000đ", screenshots: ["https://thethirstymage.com/wp-content/uploads/2020/06/persona5royal.jpg", "https://klardendum.com/wp-content/uploads/2023/07/persona5r1.jpg", "https://sm.pcmag.com/pcmag_au/review/p/persona-5-/persona-5-royal-for-pc_ms18.jpg"] },
+                { id: "18", title: "Resident Evil 4", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg", rating: "Áp đảo tích cực (120.000)", description: "Sống sót qua nỗi kinh hoàng tột độ khi đặc vụ Leon S. Kennedy thực hiện nhiệm vụ giải cứu con gái tổng thống.", tags: ["Kinh dị", "Hành động"], platforms: ["Windows PC", "PlayStation"], finalPrice: "761.000đ", screenshots: ["https://static.voidu.com/cdn-cgi/image/format=webp,fit=cover,width=891,height=497/images/thumbs/0185564_resident-evil-4-separate-ways-row.jpeg", "https://tedishop.vn/wp-content/uploads/2025/03/Resident-Evil-4-5-Tedi-Shop.jpg", "https://images.purexbox.com/482f6f194e5ae/resident-evil-4-fans-should-be-well-served-by-requiems-third-person-action-next-month.large.jpg"] },
+                { id: "19", title: "Dead Space", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1693980/header.jpg", rating: "Rất tích cực (45.300)", description: "Kiệt tác kinh dị sinh tồn khoa học viễn tưởng đã trở lại, được làm lại hoàn toàn để mang đến trải nghiệm sâu sắc.", tags: ["Kinh dị", "Viễn tưởng"], platforms: ["Windows PC"], finalPrice: "495.000đ", screenshots: ["https://media.npr.org/assets/img/2023/01/26/after_wide-528de23c12ec60aa43e7ee1123a006aad8552ba5.jpeg", "https://invader.be/wp-content/uploads/2023/02/dead-space-review-8.jpg", "https://static0.srcdn.com/wordpress/wp-content/uploads/2024/12/dead-space-4-characters-and-imagery.jpg"] },
+                { id: "20", title: "Monster Hunter: World", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582010/header.jpg", rating: "Rất tích cực (300.000)", description: "Tham gia vào các cuộc săn lùng quái vật khổng lồ trong một hệ sinh thái sống động.", tags: ["Săn thú", "Hành động"], platforms: ["Windows PC"], finalPrice: "231.000đ", screenshots: ["https://cdn.tgdd.vn/GameApp/4/237211/Screentshots/monster-hunter-world-12-04-2021-0.jpg", "https://cdn.tgdd.vn/GameApp/4/237211/Screentshots/monster-hunter-world-12-04-2021-6.jpg", "https://images.squarespace-cdn.com/content/v1/55ef0e29e4b099e22cdc9eea/1517252214646-R4I0JFQ491RGRVR52MWF/Monster+Hunter_+World_20180128213507.jpg"] },
+                { id: "21", title: "Devil May Cry 5", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/header.jpg", rating: "Áp đảo tích cực (150.000)", description: "Sự trở lại của những thợ săn quỷ huyền thoại trong những pha hành động điên cuồng, phong cách.", tags: ["Hành động", "Hack and Slash"], platforms: ["Windows PC"], finalPrice: "231.000đ", screenshots: ["https://hoanghamobile.com/tin-tuc/wp-content/uploads/2024/07/devil-may-cry-5-1.jpg", "https://www.pluggedin.com/wp-content/uploads/2020/01/Devil_May_Cry_5__Large-1024x587.jpg", "https://cdn.tgdd.vn/GameApp/4/241082/Screentshots/devil-may-cry-5-tam-man-su-that-game-nhap-vai-nhat-ban-01-06-2021-0.jpg"] },
+                { id: "22", title: "Final Fantasy VII Remake Intergrade", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1462040/header.jpg", rating: "Rất tích cực (35.000)", description: "Bản làm lại tuyệt đẹp của tựa game nhập vai huyền thoại, đưa bạn đến thành phố Midgar công nghệ cao.", tags: ["Nhập vai", "Hành động"], platforms: ["Windows PC", "PlayStation"], finalPrice: "899.500đ", screenshots: ["https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1462040/ss_4ca5527376f92608407cd5417abccb5c87e742df.600x338.jpg"] },
+                { id: "23", title: "Helldivers 2", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg", rating: "Rất tích cực (500.000)", description: "Chiến đấu vì tự do trong một thiên hà thù địch. Bắn súng góc nhìn thứ ba nhiều người chơi hoành tráng.", tags: ["Hành động", "Nhiều người chơi", "Bắn súng"], platforms: ["Windows PC", "PlayStation"], finalPrice: "999.000đ", screenshots: ["https://i.ytimg.com/vi/1Ihs5xS0NKM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLBtMqiDRViT73EzvOhdtgxz8XLHNA", "https://cellphones.com.vn/sforum/wp-content/uploads/2024/03/danh-gia-helldivers-2-nhung-chien-binh-dia-nguc-thumb.jpg", "https://m.media-amazon.com/images/I/81unNQCis5L.jpg"], trailer: "https://www.youtube.com/embed/S9STizATKjE" },
+                { id: "24", title: "Palworld", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1623730/header.jpg", rating: "Rất tích cực (280.000)", description: "Bắt những sinh vật bí ẩn gọi là 'Pal', sử dụng chúng để chiến đấu, xây dựng, làm ruộng hoặc làm việc trong nhà máy.", tags: ["Sinh tồn", "Thế giới mở", "Mô phỏng"], platforms: ["Windows PC"], finalPrice: "346.500đ", screenshots: ["https://hoanghamobile.com/tin-tuc/wp-content/uploads/2025/07/palworld-tieng-viet.jpg", "https://www.topgear.com/sites/default/files/2024/01/Palworld.jpg", "https://images2.thanhnien.vn/528068263637045248/2024/1/21/ss1e47bb8bbfaaaf3282bfb5d253378832b55c4e56-1705852215683-1705852216690924326252.jpg"] },
+                { id: "25", title: "Counter-Strike 2", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg", rating: "Rất tích cực (7.800.000)", description: "Counter-Strike 2 là bước nhảy vọt kỹ thuật lớn nhất trong lịch sử dòng game Counter-Strike.", tags: ["eSports", "Bắn súng", "Chiến thuật"], platforms: ["Windows PC"], finalPrice: "Miễn phí", screenshots: ["https://d1q3zw97enxzq2.cloudfront.net/images/Counter-Strike_2_System_Requirem.width-1500.format-webp.webp", "https://cdn.mos.cms.futurecdn.net/TDXs4Ga65tEvusUDd47zE9.jpg", "https://cdn-media.sforum.vn/storage/app/media/wp-content/uploads/2023/03/counter-strike-2-1.jpg"], trailer: "https://www.youtube.com/embed/c80QM-cbqqM" }
+            ];
+
+            // Danh sách 25 game để bạn tự điền link trailer (Dùng dạng https://www.youtube.com/embed/...)
+            const missingTrailers = {
+                "1": "https://www.youtube.com/embed/HR79MZLIN6U", // Outworld Station
+                "2": "https://www.youtube.com/embed/hSM4ljslH_s", // Adorable Adventures
+                "3": "https://www.youtube.com/embed/KcbqQcCn0qU", // Farming Simulator 25
+                "4": "https://www.youtube.com/embed/qIcTM8WXFjk", // Cyberpunk 2077
+                "5": "https://www.youtube.com/embed/E3Huy2cdih0", // Elden Ring
+                "6": "https://www.youtube.com/embed/1T22wNvoNiU", // Baldur's Gate 3
+                "7": "https://www.youtube.com/embed/BtyBjOW8sGY", // Hogwarts Legacy
+                "8": "https://www.youtube.com/embed/QkkoHAzjnUs", // Grand Theft Auto V
+                "9": "https://www.youtube.com/embed/gmA6MrX81z4", // Red Dead Redemption 2
+                "10": "https://www.youtube.com/embed/4OgoTZXPACo", // Sekiro: Shadows Die Twice
+                "11": "https://www.youtube.com/embed/u83VdXAVq08", // Black Myth: Wukong
+                "12": "https://www.youtube.com/embed/hfJ4Km46A-0", // God of War Ragnarök
+                "13": "https://www.youtube.com/embed/A5gVt028Hww", // Ghost of Tsushima DIRECTOR'S CUT
+                "14": "https://www.youtube.com/embed/c0i88t0Kacs", // The Witcher 3: Wild Hunt
+                "15": "https://www.youtube.com/embed/VNd7tpPzmzE", // Horizon Zero Dawn Complete Edition
+                "16": "https://www.youtube.com/embed/mrT5q5xXb7Y", // Marvel’s Spider-Man Remastered
+                "17": "https://www.youtube.com/embed/SKpSpvFCZRw", // Persona 5 Royal
+                "18": "https://www.youtube.com/embed/Id2EaldBaWw", // Resident Evil 4
+                "19": "https://www.youtube.com/embed/ctQl9wa3ydE", // Dead Space
+                "20": "https://www.youtube.com/embed/7paWNhKkX38", // Monster Hunter: World
+                "21": "https://www.youtube.com/embed/KMSGj9Y2T9Q", // Devil May Cry 5
+                "22": "https://www.youtube.com/embed/El_tG6PyHic", // Final Fantasy VII Remake Intergrade
+                "23": "https://www.youtube.com/embed/S9STizATKjE", // Helldivers 2
+                "24": "https://www.youtube.com/embed/D9w97KSEAOo", // Palworld
+                "25": "https://www.youtube.com/embed/_y9MpNcAitQ"  // Counter-Strike 2
+            };
+            localGamesDatabase.forEach(game => {
+                if (missingTrailers[game.id] && missingTrailers[game.id] !== "") {
+                    game.trailer = missingTrailers[game.id];
+                }
+            });
+
+            // 1. Đọc ID game từ đường dẫn URL (ví dụ: game.htm?id=5)
+            const urlParams = new URLSearchParams(window.location.search);
+            const gameId = urlParams.get('id');
+            const container = document.getElementById('detailContent');
+
+            if (!gameId) {
+                container.innerHTML = '<h2 style="color: white; width: 100%; text-align: center;">Không tìm thấy thông tin trò chơi! Vui lòng chọn game từ Trang chủ.</h2>';
+                return;
+            }
+
+            // 2. Tìm game trong kho dữ liệu
+            const game = localGamesDatabase.find(g => g.id === gameId);
+
+            if (game) {
+                // 3. Vẽ HTML hiển thị thông tin
+                
+                // --- Xây dựng giao diện Media Gallery (Video & Screenshots) ---
+                let sysReqMin = game.reqMin || {
+                    os: "Windows 10 (64-bit)",
+                    cpu: "Intel Core i5-8400 / AMD Ryzen 3 3300X",
+                    ram: "8 GB RAM",
+                    gpu: "NVIDIA GeForce GTX 1060 / AMD Radeon RX 580",
+                    storage: "60 GB chỗ trống khả dụng"
+                };
+                let sysReqRec = game.reqRec || {
+                    os: "Windows 10 / 11 (64-bit)",
+                    cpu: "Intel Core i7-8700K / AMD Ryzen 5 3600X",
+                    ram: "16 GB RAM",
+                    gpu: "NVIDIA GeForce RTX 2060 / AMD Radeon RX 5700 XT",
+                    storage: "60 GB chỗ trống khả dụng"
+                };
+
+                let mediaHTML = `<div class="media-gallery"><div class="main-media-container" id="mainMediaDisplay">`;
+                let hasTrailer = game.trailer ? true : false;
+
+                // Khung chính mặc định
+                if (hasTrailer) {
+                    mediaHTML += `<iframe src="${game.trailer}?autoplay=1&mute=1&controls=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                } else {
+                    mediaHTML += `<img src="${game.screenshots && game.screenshots.length > 0 ? game.screenshots[0] : game.thumb}" alt="${game.title}">`;
+                }
+                mediaHTML += `</div><div class="thumbnail-strip" id="thumbnailStrip">`;
+
+                // Thumbnail cho Video
+                if (hasTrailer) {
+                    const ytMatch = game.trailer.match(/\/embed\/([^?]+)/);
+                    const ytId = ytMatch ? ytMatch[1] : '';
+                    const ytThumb = ytId ? `https://img.youtube.com/vi/${ytId}/hqdefault.jpg` : game.thumb;
+                    mediaHTML += `
+                        <div class="media-thumb active" data-type="video" data-src="${game.trailer}">
+                            <img src="${ytThumb}" alt="Trailer"><div class="play-icon-overlay"></div>
+                        </div>`;
+                }
+
+                // Thumbnail cho Hình ảnh
+                if (game.screenshots && game.screenshots.length > 0) {
+                    game.screenshots.forEach((img, idx) => {
+                        let activeClass = (!hasTrailer && idx === 0) ? 'active' : '';
+                        mediaHTML += `
+                            <div class="media-thumb ${activeClass}" data-type="image" data-src="${img}">
+                                <img src="${img}" alt="Screenshot">
+                            </div>`;
+                    });
+                }
+                mediaHTML += `</div></div>`;
+
+                container.innerHTML = `
+                    <div class="detail-main">
+                        <h1 class="game-title">${game.title}</h1>
+                        ${mediaHTML}
+                        
+                        <div class="desc-box">
+                            ${game.description || "Chưa có mô tả chi tiết cho trò chơi này."}
+                        </div>
+
+                        <div class="buy-box">
+                            <h2>Mua ${game.title}</h2>
+                            <div class="action-row">
+                                <div class="price">${game.finalPrice}</div>
+                                <button class="btn-play" onclick="addToCart('${game.id}', '${game.title.replace(/'/g, "\\'").replace(/"/g, '&quot;')}')">Thêm vào Giỏ hàng</button>
+                            </div>
+                        </div>
+
+                        <div class="sys-req">
+                            <h3>Yêu cầu hệ thống</h3>
+                            <div class="sys-req-container">
+                                <div class="sys-req-col">
+                                    <strong style="color: #66c0f4; display: block; margin-bottom: 10px;">TỐI THIỂU:</strong>
+                                    <strong>HĐH:</strong> ${sysReqMin.os}<br>
+                                    <strong>Vi xử lý:</strong> ${sysReqMin.cpu}<br>
+                                    <strong>Bộ nhớ:</strong> ${sysReqMin.ram}<br>
+                                    <strong>Đồ họa:</strong> ${sysReqMin.gpu}<br>
+                                    <strong>Lưu trữ:</strong> ${sysReqMin.storage}
+                                </div>
+                                <div class="sys-req-col">
+                                    <strong style="color: #66c0f4; display: block; margin-bottom: 10px;">KHUYẾN NGHỊ:</strong>
+                                    <strong>HĐH:</strong> ${sysReqRec.os}<br>
+                                    <strong>Vi xử lý:</strong> ${sysReqRec.cpu}<br>
+                                    <strong>Bộ nhớ:</strong> ${sysReqRec.ram}<br>
+                                    <strong>Đồ họa:</strong> ${sysReqRec.gpu}<br>
+                                    <strong>Lưu trữ:</strong> ${sysReqRec.storage}
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="detail-sidebar">
+                        <div class="info-box">
+                            <img src="${game.thumb}" alt="Thumbnail">
+                            
+                            <div class="info-row">
+                                <span class="info-label">Đánh giá:</span>
+                                <span class="info-val">${game.rating}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Thể loại:</span>
+                                <span class="info-val" style="color: #c7d5e0;">${game.tags.join(', ')}</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">Nền tảng:</span>
+                                <span class="info-val" style="color: #c7d5e0;">${game.platforms.join(', ')}</span>
+                            </div>
+                            <div class="info-row" style="border: none;">
+                                <span class="info-label">Nhà phát triển:</span>
+                                <span class="info-val">xsteam Partner</span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                // Thêm tính năng tương tác cho các thumbnail sau khi giao diện đã vẽ xong
+                const thumbs = document.querySelectorAll('.media-thumb');
+                const mainDisplay = document.getElementById('mainMediaDisplay');
+                if (thumbs.length > 0 && mainDisplay) {
+                    thumbs.forEach(thumb => {
+                        thumb.addEventListener('click', function() {
+                            thumbs.forEach(t => t.classList.remove('active'));
+                            this.classList.add('active');
+                            const type = this.getAttribute('data-type');
+                            const src = this.getAttribute('data-src');
+                            if (type === 'video') {
+                                mainDisplay.innerHTML = `<iframe src="${src}?autoplay=1&mute=1&controls=1" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+                            } else {
+                                mainDisplay.innerHTML = `<img src="${src}" alt="Screenshot">`;
+                            }
+                        });
+                    });
+                }
+            } else {
+                container.innerHTML = '<h2 style="color: white; width: 100%; text-align: center;">Trò chơi không tồn tại hoặc đã bị gỡ!</h2>';
+            }
+            
+            // --- Chức năng Modal Giỏ Hàng ---
+            const cartContainer = document.getElementById('cartContainer');
+            const cartModal = document.getElementById('cartModal');
+            const closeCartBtn = document.getElementById('closeCartBtn');
+
+            if (cartContainer && cartModal) {
+                cartContainer.addEventListener('click', () => {
+                    renderCartItems();
+                    cartModal.style.display = 'flex';
+                });
+                if (closeCartBtn) {
+                    closeCartBtn.addEventListener('click', () => { cartModal.style.display = 'none'; });
+                }
+                cartModal.addEventListener('click', (e) => {
+                    if (e.target === cartModal) cartModal.style.display = 'none';
+                });
+            }
+
+            // --- Chức năng Ẩn/Hiện thanh Header khi cuộn trang ---
+            let lastScrollTop = 0;
+            const globalHeader = document.querySelector('.global-header');
+            const storeNav = document.querySelector('.store-nav');
+
+            window.addEventListener('scroll', () => {
+                let scrollTop = window.scrollY || document.documentElement.scrollTop;
+                if (scrollTop > lastScrollTop && scrollTop > 150) {
+                    if (globalHeader) globalHeader.classList.add('hidden');
+                    if (storeNav) storeNav.classList.add('hidden');
+                } else {
+                    if (globalHeader) globalHeader.classList.remove('hidden');
+                    if (storeNav) storeNav.classList.remove('hidden');
+                }
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+            });
+        });
+    </script>
+</body>
+</html>

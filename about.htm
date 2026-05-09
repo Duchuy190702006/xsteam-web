@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giới thiệu - xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .about-hero {
+            background: url('https://store.akamai.steamstatic.com/public/shared/images/about/pc_header.jpg') no-repeat center center;
+            background-size: cover;
+            padding: 100px 20px;
+            text-align: center;
+            color: #fff;
+            box-shadow: inset 0 -20px 30px rgba(0,0,0,0.8);
+        }
+        .about-hero h1 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 2px 10px rgba(0,0,0,0.8);
+        }
+        .about-hero p {
+            font-size: 20px;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.6;
+            color: #c7d5e0;
+            text-shadow: 0 2px 5px rgba(0,0,0,0.8);
+        }
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 50px;
+            margin-top: 50px;
+        }
+        .stat-box {
+            background: rgba(0,0,0,0.6);
+            padding: 20px 40px;
+            border-radius: 4px;
+            border-top: 3px solid #66c0f4;
+            backdrop-filter: blur(5px);
+        }
+        .stat-num {
+            font-size: 36px;
+            font-weight: bold;
+            color: #fff;
+            margin-bottom: 5px;
+        }
+        .stat-label {
+            color: #8f98a0;
+            font-size: 14px;
+            text-transform: uppercase;
+        }
+        .about-features {
+            max-width: 1000px;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 40px;
+            padding: 0 20px;
+        }
+        .feature-box {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+            background: rgba(0,0,0,0.2);
+            padding: 25px;
+            border-radius: 4px;
+            border: 1px solid #2a475e;
+            transition: transform 0.2s, background 0.2s;
+        }
+        .feature-box:hover {
+            transform: translateY(-5px);
+            background: #2a475e;
+        }
+        .feature-icon {
+            font-size: 40px;
+            color: #66c0f4;
+        }
+        .feature-text h3 {
+            color: #fff;
+            margin-top: 0;
+            font-size: 20px;
+            margin-bottom: 10px;
+        }
+        .feature-text p {
+            color: #acb2b8;
+            line-height: 1.6;
+            font-size: 14px;
+            margin: 0;
+        }
+        .cta-section {
+            text-align: center;
+            padding: 60px 20px;
+            background: linear-gradient(to bottom, transparent, #1b2838);
+        }
+        .cta-section h2 {
+            color: #fff;
+            font-size: 32px;
+            margin-bottom: 30px;
+        }
+    </style>
+</head>
+<body>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+            <div class="header-actions">
+                <a href="index.htm" class="install-button">Trở về Cửa hàng</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="about-hero">
+        <h1>xsteam là điểm đến tuyệt đỉnh</h1>
+        <p>để chơi, thảo luận và sáng tạo trò chơi. Với hàng triệu người chơi trực tuyến, bạn sẽ luôn tìm thấy đối thủ hoặc đồng đội phù hợp.</p>
+        
+        <div class="stats-container">
+            <div class="stat-box">
+                <div class="stat-num">31,452,198</div>
+                <div class="stat-label">Người đang trực tuyến</div>
+            </div>
+            <div class="stat-box">
+                <div class="stat-num">8,245,671</div>
+                <div class="stat-label">Người đang chơi</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="about-features">
+        <div class="feature-box">
+            <div class="feature-icon">💬</div>
+            <div class="feature-text">
+                <h3>Chat xsteam</h3>
+                <p>Trò chuyện với bạn bè hoặc lập nhóm bằng chat giọng nói hay văn bản không cần phải rời xsteam. Tính năng hỗ trợ video, ảnh GIF và hơn thế nữa.</p>
+            </div>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">🌐</div>
+            <div class="feature-text">
+                <h3>Cộng đồng Hub</h3>
+                <p>Mọi thứ về trò chơi bạn yêu thích. Tham gia thảo luận, đăng tải nội dung, và là người đầu tiên biết về các bản cập nhật mới nhất.</p>
+            </div>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">📺</div>
+            <div class="feature-text">
+                <h3>Phát sóng (Broadcast)</h3>
+                <p>Xem trực tiếp bạn bè hoặc các game thủ khác đang chơi. Chia sẻ luồng phát sóng của chính bạn chỉ bằng một cú nhấp chuột.</p>
+            </div>
+        </div>
+        <div class="feature-box">
+            <div class="feature-icon">🛠️</div>
+            <div class="feature-text">
+                <h3>xsteam Workshop</h3>
+                <p>Tạo, khám phá và tải về các bản mod hay vật phẩm do chính cộng đồng tạo ra cho hàng ngàn trò chơi khác nhau.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="cta-section">
+        <h2>Hãy tham gia cùng chúng tôi ngay hôm nay!</h2>
+        <a href="login.htm" class="btn-buy" style="font-size: 18px; padding: 15px 40px; display: inline-block; text-decoration: none;">Tham gia xsteam</a>
+    </div>
+
+    <footer class="main-footer" style="margin-top: 0;">
+        <div class="nav-content">
+            <div class="footer-rule"></div>
+            <div class="footer-text">
+                <p>&copy; 2024 xsteam. Mọi quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>

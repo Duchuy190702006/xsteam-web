@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Thanh điều hướng chính ở trên cùng -->
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+            <ul class="nav-links">
+                <li><a class="active" href="index.htm">CỬA HÀNG</a></li>
+                <li><a href="community.htm">CỘNG ĐỒNG</a></li>
+                <li><a href="about.htm">GIỚI THIỆU</a></li>
+                <li><a href="support.htm">HỖ TRỢ</a></li>
+            </ul>
+            <div class="header-actions">
+                <div class="cart-container" id="cartContainer">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="#" class="install-button">Cài đặt xsteam</a>
+                <a href="login.htm" target="_blank" class="login-link" id="showLoginBtn">đăng nhập</a>
+                <div class="user-dropdown-container" id="userMenuContainer" style="display: none;">
+                    <span class="user-name-link" id="loggedUserName">User ▾</span>
+                    <div class="language-dropdown" id="userDropdown">
+                        <a href="javascript:void(0);" class="lang-item">Hồ sơ</a>
+                        <a href="javascript:void(0);" class="lang-item">Cài đặt tài khoản</a>
+                        <a href="javascript:void(0);" class="lang-item" id="logoutBtn" style="color: #ff4c4c;">Đăng xuất</a>
+                    </div>
+                </div>
+                <div class="language-dropdown-container">
+                    <span class="language-selector" id="languageBtn">ngôn ngữ ▾</span>
+                    <div class="language-dropdown" id="languageDropdown">
+                        <a href="javascript:void(0);" class="lang-item active">Tiếng Việt</a>
+                        <a href="javascript:void(0);" class="lang-item" onclick="alert('Tính năng đổi sang Tiếng Anh đang phát triển!')">English</a>
+                        <a href="javascript:void(0);" class="lang-item" onclick="alert('Tính năng đổi sang Tiếng Trung đang phát triển!')">中文 (Tiếng Trung)</a>
+                        <a href="javascript:void(0);" class="lang-item" onclick="alert('Tính năng đổi sang Tiếng Nhật đang phát triển!')">日本語 (Tiếng Nhật)</a>
+                        <a href="javascript:void(0);" class="lang-item" onclick="alert('Tính năng đổi sang Tiếng Hàn đang phát triển!')">한국어 (Tiếng Hàn)</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Thanh điều hướng của riêng cửa hàng -->
+    <nav class="store-nav">
+        <div class="nav-content">
+            <div class="store-nav-links">
+                <a href="yourstore.htm">Cửa hàng của bạn</a>
+                <div class="nav-item-with-dropdown">
+                    <a href="javascript:void(0);" id="recommendNavBtn">Mới & Đáng chú ý ▾</a>
+                    <div class="recommend-dropdown" id="recommendDropdown">
+                        <div class="recommend-header">Gợi ý dành riêng cho bạn</div>
+                        <div class="recommend-grid" id="recommendDropdownGrid"></div>
+                    </div>
+                </div>
+                <div class="nav-item-with-dropdown">
+                    <a href="javascript:void(0);" id="categoryNavBtn">Danh mục ▾</a>
+                    <div class="category-dropdown" id="categoryDropdown">
+                        <div class="recommend-header">Thể loại phổ biến</div>
+                        <div class="category-list-container">
+                            <div class="category-col">
+                                <a href="category.htm?cat=Hành động">Hành động</a>
+                                <a href="category.htm?cat=Phiêu lưu">Phiêu lưu</a>
+                                <a href="category.htm?cat=Nhập vai">Nhập vai</a>
+                                <a href="category.htm?cat=Chiến thuật">Chiến thuật</a>
+                            </div>
+                            <div class="category-col">
+                                <a href="category.htm?cat=Mô phỏng">Mô phỏng</a>
+                                <a href="category.htm?cat=Thể thao">Thể thao & Đua xe</a>
+                                <a href="category.htm?cat=Giải đố">Giải đố</a>
+                                <a href="category.htm?cat=Kinh dị">Kinh dị</a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <a href="pointshop.htm">Cửa hàng điểm</a>
+                <a href="news.htm">Tin tức</a>
+            </div>
+            <div class="search-container">
+                <input type="text" id="searchInput" placeholder="tìm kiếm" autocomplete="off">
+                <button type="submit" class="search-button"></button>
+                <div id="searchResults" class="search-results"></div>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Banner quảng cáo lớn -->
+    <div class="top-promo-banner">
+        <img src="banner.png" alt="Promo Banner">
+    </div>
+
+    <div class="store-body">
+        <!-- Cột danh mục bên trái -->
+        <aside class="left-col">
+            <div class="gift-card-container">
+                <!-- Thẻ xsteam $50 -->
+                <div class="gift-card">
+                    <div class="card-brand">x<span>steam</span></div>
+                    <div class="card-chip"></div>
+                    <div class="card-value">$50</div>
+                </div>
+                
+                <!-- Thẻ xsteam $100 -->
+                <div class="gift-card">
+                    <div class="card-brand">x<span>steam</span></div>
+                    <div class="card-chip"></div>
+                    <div class="card-value">$100</div>
+                </div>
+            </div>
+            
+            <h3>Thẻ quà tặng</h3>
+            <div class="sidebar-links">
+                <a href="#">Đã có trên xsteam</a>
+            </div>
+            
+            <div class="sidebar-divider"></div>
+
+            <h3>Duyệt theo danh mục</h3>
+            <div class="sidebar-links">
+                <a href="#">Bán chạy nhất</a>
+                <a href="#">Mới phát hành</a>
+                <a href="#">Ưu đãi hiện tại</a>
+            </div>
+
+            <div class="sidebar-divider"></div>
+
+            <h3>Thể loại</h3>
+            <div class="sidebar-links">
+                <a href="#" class="sidebar-category" data-category="Hành động">Hành động</a>
+                <a href="#" class="sidebar-category" data-category="Phiêu lưu">Phiêu lưu</a>
+                <a href="#" class="sidebar-category" data-category="Nhập vai">Nhập vai</a>
+                <a href="#" class="sidebar-category" data-category="Chiến thuật">Chiến thuật</a>
+                <a href="#" class="sidebar-category" data-category="Mô phỏng">Mô phỏng</a>
+                <a href="#" class="sidebar-category" data-category="Thể thao">Thể thao & Đua xe</a>
+            </div>
+        </aside>
+
+        <!-- Khu vực nội dung chính bên phải -->
+        <main class="right-col">
+            <div class="main-content">
+                <h2>Nổi bật & Đề xuất</h2>
+                
+                <!-- Khối Banner Game Nổi Bật -->
+                <div class="featured-banner">
+                    <div class="arrow left-arrow" id="prevBtn">&#10094;</div>
+                    <div class="banner-main-image">
+                        <img id="mainBannerImg" src="https://gaming-cdn.com/images/products/14769/orig/cyberpunk-2077-ultimate-edition-ultimate-edition-pc-game-gog-com-cover.jpg?v=1748447646" alt="Ảnh bìa game">
+                    </div>
+                    <div class="banner-details">
+                        <h3 id="featuredTitle">Cyberpunk 2077</h3>
+                        <div class="banner-screenshots">
+                            <div class="screenshot active" data-img="https://gaming-cdn.com/images/products/14769/orig/cyberpunk-2077-ultimate-edition-ultimate-edition-pc-game-gog-com-cover.jpg?v=1748447646" style="background-image: url('https://gaming-cdn.com/images/products/14769/orig/cyberpunk-2077-ultimate-edition-ultimate-edition-pc-game-gog-com-cover.jpg?v=1748447646'); background-size: cover;"></div>
+                            <div class="screenshot" data-img="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/644eb087007768417a847e52c38eeaf34b57fd12/page_bg_raw.jpg?t=1769690377" style="background-image: url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/644eb087007768417a847e52c38eeaf34b57fd12/page_bg_raw.jpg?t=1769690377'); background-size: cover;"></div>
+                            <div class="screenshot" data-img="https://i.ytimg.com/vi/_Rj0doE_EDM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDUROb9a3RKeOuedr_rW1TiS9oJ5A" style="background-image: url('https://i.ytimg.com/vi/_Rj0doE_EDM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDUROb9a3RKeOuedr_rW1TiS9oJ5A'); background-size: cover;"></div>
+                            <div class="screenshot" data-img="https://cdn.mos.cms.futurecdn.net/YvuKkPbZsS2EXzPbWtnvP.jpg" style="background-image: url('https://cdn.mos.cms.futurecdn.net/YvuKkPbZsS2EXzPbWtnvP.jpg'); background-size: cover;"></div>
+                        </div>
+                        <div class="banner-reason" id="featuredReason">Hiện đã có mặt</div>
+                        <div class="banner-price-block">
+                            <div class="platforms">
+                                <img class="platform-icon" src="https://logos-world.net/wp-content/uploads/2020/12/Windows-New-Logo.png" alt="Windows">
+                            </div>
+                            <div id="featuredPriceContainer"></div>
+                        </div>
+                    </div>
+                    <div class="arrow right-arrow" id="nextBtn">&#10095;</div>
+                </div>
+
+                <h2>Ưu đãi đặc biệt</h2>
+                <div class="carousel-container">
+                    <div class="arrow left-arrow" id="prevOfferBtn">&#10094;</div>
+                    <div class="carousel-viewport">
+                        <div class="game-grid" id="gameGrid">
+                            <!-- Game cards sẽ được tự động thêm vào đây bằng JavaScript -->
+                        </div>
+                    </div>
+                    <div class="arrow right-arrow" id="nextOfferBtn">&#10095;</div>
+                </div>
+
+                <h2 style="margin-top: 40px;">Duyệt theo thể loại</h2>
+                <div class="carousel-container">
+                    <div class="arrow left-arrow" id="prevCategoryBtn">&#10094;</div>
+                    <div class="carousel-viewport">
+                        <div class="category-grid" id="categoryGrid">
+                            <!-- Hàng 1 -->
+                    <a href="#" class="category-card nhapvai" data-category="Nhập vai">
+                        <div class="card-bg" style="background-image: url('nhapvai.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">NHẬP VAI</span></div>
+                    </a>
+                    <a href="#" class="category-card chienthuat" data-category="Chiến thuật">
+                        <div class="card-bg" style="background-image: url('chienthuat.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">CHIẾN THUẬT</span></div>
+                    </a>
+                    <a href="#" class="category-card thethao" data-category="Thể thao">
+                        <div class="card-bg" style="background-image: url('thethao.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">THỂ THAO</span></div>
+                    </a>
+                    <a href="#" class="category-card giaido" data-category="Giải đố">
+                        <div class="card-bg" style="background-image: url('giaido.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">GIẢI ĐỐ</span></div>
+                    </a>
+                    
+                    <!-- Hàng 2 -->
+                    <a href="#" class="category-card mophong" data-category="Mô phỏng">
+                        <div class="card-bg" style="background-image: url('mophong.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">MÔ PHỎNG</span></div>
+                    </a>
+                    <a href="#" class="category-card kinhdi" data-category="Kinh dị">
+                        <div class="card-bg" style="background-image: url('kinhdi.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">KINH DỊ</span></div>
+                    </a>
+                    <a href="#" class="category-card sinhton" data-category="Sinh tồn">
+                        <div class="card-bg" style="background-image: url('sinhton.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">SINH TỒN</span></div>
+                    </a>
+                    <a href="#" class="category-card phieuluu" data-category="Phiêu lưu">
+                        <div class="card-bg" style="background-image: url('phieuluu.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">PHIÊU LƯU</span></div>
+                    </a>
+                    
+                    <!-- Hàng 3 -->
+                    <a href="#" class="category-card lenlut" data-category="Lén lút">
+                        <div class="card-bg" style="background-image: url('lenlut.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">LÉN LÚT</span></div>
+                    </a>
+                    <a href="#" class="category-card esports" data-category="eSports">
+                        <div class="card-bg" style="background-image: url('esports.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">ESPORTS</span></div>
+                    </a>
+                    <a href="#" class="category-card amnhac" data-category="Âm nhạc">
+                        <div class="card-bg" style="background-image: url('amnhac.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">ÂM NHẠC</span></div>
+                    </a>
+                    <a href="#" class="category-card hanhdong" data-category="Hành động">
+                        <div class="card-bg" style="background-image: url('hanhdong.png');"></div>
+                        <div class="card-gradient"></div>
+                        <div class="card-content"><span class="card-title">HÀNH ĐỘNG</span></div>
+                    </a>
+                        </div>
+                    </div>
+                    <div class="arrow right-arrow" id="nextCategoryBtn">&#10095;</div>
+                </div>
+
+                <!-- GIAO DIỆN DUYỆT DANH MỤC MỚI & ĐANG NỔI -->
+                <div class="steam-main-wrapper" id="new-and-trending" style="margin-top: 50px;">
+                    <div class="tabs-header">
+                        <div class="tab active" data-target="list-new">Mới & Đang nổi</div>
+                        <div class="tab" data-target="list-topsellers">Bán chạy nhất</div>
+                        <div class="tab" data-target="list-popular">Phổ biến & Sắp ra mắt</div>
+                        <div class="tab" data-target="list-offers">Ưu đãi</div>
+                    </div>
+
+                    <div class="content-body">
+                        <div class="game-list" id="list-new"></div>
+
+                        <!-- DANH SÁCH BÁN CHẠY NHẤT (Ẩn mặc định) -->
+                        <div class="game-list" id="list-topsellers" style="display: none;"></div>
+
+                        <!-- DANH SÁCH PHỔ BIẾN & SẮP RA MẮT (Ẩn mặc định) -->
+                        <div class="game-list" id="list-popular" style="display: none;"></div>
+
+                        <!-- DANH SÁCH ƯU ĐÃI (Ẩn mặc định) -->
+                        <div class="game-list" id="list-offers" style="display: none;"></div>
+
+                        <div class="preview-col">
+                            <div class="preview-sticky">
+                                <h2 id="p-title">Farming Simulator 25</h2>
+                                <div class="review-box">
+                                    Tổng thể đánh giá người dùng<br>
+                                    <span class="p-rating">Rất tích cực (34.495)</span>
+                                </div>
+                                <div id="p-desc" class="p-description">
+                                    Trải nghiệm cuộc sống nông trại chân thực với đồ họa cải tiến, chu kỳ thời tiết và nhiều loại máy móc nông nghiệp tiên tiến mới.
+                                </div>
+                                <div class="p-tags-container">
+                                    <span>Mô phỏng</span>
+                                    <span>Mô phỏng nông trại</span>
+                                    <span>Thực tế</span>
+                                </div>
+                                <div class="p-screenshots">
+                                <img src="https://ccdn.g-portal.com/original_webp_FS_25_early_access_weekend_news_header_ac302257b5.webp" alt="Screen 1">
+                                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/2300320/ss_2e1abd0476a2c8dc282dc57088ab80657718c1a5.1920x1080.jpg?t=1749803684" alt="Screen 2">
+                                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/3450870/ss_87f4cc5f8f3ecdb94343a046597de22f520591da.1920x1080.jpg?t=1764249659" alt="Screen 3">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <footer class="main-footer">
+        <div class="nav-content">
+            <div class="footer-rule"></div>
+            <div class="footer-text">
+                <p>&copy; 2024 xsteam. Mọi quyền được bảo lưu. Tất cả các nhãn hiệu là tài sản của chủ sở hữu tương ứng của họ ở Mỹ và các quốc gia khác.</p>
+                <p>Mã định danh VAT: VN123456789 | <a href="#">Chính sách bảo mật</a> | <a href="#">Pháp lý</a> | <a href="#">Thỏa thuận người đăng ký</a></p>
+            </div>
+            <div class="footer-rule"></div>
+        </div>
+    </footer>
+
+    <!-- Ngăn kéo Ưu đãi Thẻ Quà Tặng -->
+    <div id="giftCardOverlay" class="qv-overlay"></div>
+    <div id="giftCardDrawer" class="qv-drawer">
+        <div class="qv-header">
+            <h3>Ưu Đãi Thẻ Quà Tặng</h3>
+            <span class="qv-close" id="closeGiftDrawerBtn">&times;</span>
+        </div>
+        <div class="qv-body">
+            <img src="https://store.akamai.steamstatic.com/public/shared/images/giftcards/steamcards_promo_02.png" alt="Gift Cards" class="qv-img">
+            <p class="qv-desc" style="margin-top: 10px; font-size: 14px;">Nạp tiền vào Ví xsteam của bạn để tận hưởng vô vàn ưu đãi hấp dẫn!</p>
+            <ul style="color: #acb2b8; font-size: 13px; line-height: 1.6; padding-left: 20px; margin: 10px 0;">
+                <li>🎁 <strong>Tặng thêm 5%</strong> giá trị nạp.</li>
+                <li>🚀 Mua mọi trò chơi, phần mềm.</li>
+                <li>🎮 Tặng quà trực tiếp cho bạn bè.</li>
+                <li>🔒 Giao dịch an toàn, bảo mật.</li>
+            </ul>
+            <div class="qv-actions" style="margin-top: 10px;">
+                <button class="btn-buy" onclick="alert('Tính năng mua thẻ đang được cập nhật!')">Mua Thẻ Ngay</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tích hợp thư viện đám mây Firebase -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="xsteam.js"></script>
+</body>
+</html>

@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cửa hàng điểm - xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .point-shop-container { max-width: 1000px; margin: 40px auto; color: #c7d5e0; min-height: 50vh; }
+        .point-header { background: linear-gradient(135deg, #1b2838, #2a475e); padding: 40px; border-radius: 4px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid #66c0f4; margin-bottom: 40px; box-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .point-title h1 { margin: 0; color: #fff; font-size: 32px; text-transform: uppercase; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+        .point-title p { margin: 10px 0 0 0; color: #acb2b8; font-size: 16px; }
+        .point-balance { background: rgba(0,0,0,0.4); padding: 15px 25px; border-radius: 4px; text-align: right; border: 1px solid #2a475e; }
+        .point-balance-label { color: #8f98a0; font-size: 14px; text-transform: uppercase; margin-bottom: 5px; font-weight: bold; }
+        .point-balance-value { color: #ffd700; font-size: 28px; font-weight: bold; display: flex; align-items: center; justify-content: flex-end; gap: 10px; text-shadow: 0 0 10px rgba(255, 215, 0, 0.4); }
+        .point-balance-value span { font-size: 24px; }
+        .point-section-title { color: #fff; font-size: 20px; border-bottom: 1px solid #2a475e; padding-bottom: 10px; margin-bottom: 20px; margin-top: 40px; text-transform: uppercase; }
+        .point-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+        .point-item { background: rgba(0,0,0,0.3); border-radius: 4px; padding: 20px; text-align: center; border: 1px solid #2a475e; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; display: flex; flex-direction: column; align-items: center; justify-content: space-between; }
+        .point-item:hover { transform: translateY(-5px); background: #2a475e; border-color: #66c0f4; box-shadow: 0 8px 15px rgba(0,0,0,0.5); }
+        .point-item img { border-radius: 4px; object-fit: cover; margin-bottom: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.5); }
+        .point-item.avatar img { width: 120px; height: 120px; border-radius: 10px; border: 2px solid #32353c; }
+        .point-item.bg img { width: 100%; height: 120px; }
+        .point-item-title { color: #fff; font-size: 14px; margin-bottom: 10px; font-weight: bold; line-height: 1.4; }
+        .point-item-cost { color: #ffd700; font-size: 15px; font-weight: bold; display: flex; align-items: center; justify-content: center; gap: 5px; background: rgba(0,0,0,0.4); padding: 5px 15px; border-radius: 20px; width: max-content; }
+    </style>
+</head>
+<body>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+            <div class="header-actions">
+                <div class="cart-container" id="cartContainer">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="index.htm" class="install-button">Trở về Cửa hàng</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="point-shop-container">
+        <div class="point-header">
+            <div class="point-title">
+                <h1>Cửa hàng điểm xsteam</h1>
+                <p>Tùy chỉnh hồ sơ của bạn bằng điểm kiếm được từ các giao dịch mua.</p>
+            </div>
+            <div class="point-balance">
+                <div class="point-balance-label">Số dư điểm của bạn</div>
+                <div class="point-balance-value"><span>🪙</span> 5.420</div>
+            </div>
+        </div>
+
+        <div class="point-section-title">Khung hình đại diện nổi bật</div>
+        <div class="point-grid">
+            <div class="point-item avatar" onclick="buyPointItem('Khung Cyberpunk Neon', 2000)">
+                <img src="https://avatars.akamai.steamstatic.com/b2cb9e86ba012b189ff7b5ff7fb562f79024090b_full.jpg" alt="Avatar Frame">
+                <div class="point-item-title">Khung Cyberpunk Neon</div>
+                <div class="point-item-cost"><span>🪙</span> 2.000</div>
+            </div>
+            <div class="point-item avatar" onclick="buyPointItem('Khung Lửa Xanh', 2000)">
+                <img src="https://avatars.akamai.steamstatic.com/a42b109e46a7dd7a8c3abef75836a908a8a3ce27_full.jpg" alt="Avatar Frame">
+                <div class="point-item-title">Khung Lửa Xanh</div>
+                <div class="point-item-cost"><span>🪙</span> 2.000</div>
+            </div>
+            <div class="point-item avatar" onclick="buyPointItem('Khung Rồng Vàng', 2000)">
+                <img src="https://avatars.akamai.steamstatic.com/0013b35ebefab08544ba07cda7fb00bf0ceaf1f3_full.jpg" alt="Avatar Frame">
+                <div class="point-item-title">Khung Rồng Vàng</div>
+                <div class="point-item-cost"><span>🪙</span> 2.000</div>
+            </div>
+            <div class="point-item avatar" onclick="buyPointItem('Khung Ma Thuật', 2000)">
+                <img src="https://avatars.akamai.steamstatic.com/fef49e7fa7e1997310d705b2a6158ff8dc1cdfeb_full.jpg" alt="Avatar Frame">
+                <div class="point-item-title">Khung Ma Thuật</div>
+                <div class="point-item-cost"><span>🪙</span> 2.000</div>
+            </div>
+        </div>
+
+        <div class="point-section-title">Hình nền hồ sơ</div>
+        <div class="point-grid">
+            <div class="point-item bg" onclick="buyPointItem('Erdtree (Elden Ring)', 500)">
+                <img src="https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/YMUoJUYNX0xWk6eTKuZLr5Iw.jpg" alt="Background">
+                <div class="point-item-title">Erdtree<br>(Elden Ring)</div>
+                <div class="point-item-cost"><span>🪙</span> 500</div>
+            </div>
+            <div class="point-item bg" onclick="buyPointItem('Night City (Cyberpunk)', 500)">
+                <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/644eb087007768417a847e52c38eeaf34b57fd12/page_bg_raw.jpg?t=1769690377" alt="Background">
+                <div class="point-item-title">Night City<br>(Cyberpunk 2077)</div>
+                <div class="point-item-cost"><span>🪙</span> 500</div>
+            </div>
+            <div class="point-item bg" onclick="buyPointItem('Geralt & Ciri (The Witcher 3)', 500)">
+                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg" alt="Background">
+                <div class="point-item-title">Geralt & Ciri<br>(The Witcher 3)</div>
+                <div class="point-item-cost"><span>🪙</span> 500</div>
+            </div>
+            <div class="point-item bg" onclick="buyPointItem('Pals in nature (Palworld)', 500)">
+                <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1623730/header.jpg" alt="Background">
+                <div class="point-item-title">Pals in nature<br>(Palworld)</div>
+                <div class="point-item-cost"><span>🪙</span> 500</div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="nav-content">
+            <div class="footer-rule"></div>
+            <div class="footer-text">
+                <p>&copy; 2024 xsteam. Mọi quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal Giỏ Hàng -->
+    <div id="cartModal" class="modal-overlay" style="display: none;">
+        <div class="modal-content" style="max-width: 500px;">
+            <span class="close-modal" id="closeCartBtn">&times;</span>
+            <h2 class="modal-title">Giỏ hàng của bạn</h2>
+            <div id="cartItemsContainer" style="margin-top: 20px; max-height: 300px; overflow-y: auto;">
+            </div>
+            <div id="cartEmptyMsg" style="text-align: center; color: #8f98a0; margin: 20px 0; display: none;">Giỏ hàng trống</div>
+            <div style="text-align: right; margin-top: 20px; border-top: 1px solid #2a475e; padding-top: 15px;">
+                <button class="btn-buy" onclick="alert('Tính năng thanh toán đang phát triển!')">Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Logic Mua bằng điểm ---
+        window.buyPointItem = function(name, cost) {
+            if (confirm(`Bạn có chắc chắn muốn dùng ${cost} điểm để đổi lấy "${name}" không?`)) {
+                alert(`Chúc mừng! Bạn đã sở hữu ${name}. Vật phẩm đã được thêm vào Hồ sơ.`);
+            }
+        };
+
+        // --- Logic Giỏ Hàng ---
+        let cart = JSON.parse(localStorage.getItem('xsteam_cart')) || [];
+
+        function updateCartCount() {
+            const countEl = document.getElementById('cartCount');
+            if (countEl) {
+                countEl.textContent = cart.length;
+                countEl.style.display = cart.length > 0 ? 'inline-block' : 'none';
+            }
+        }
+        updateCartCount();
+
+        window.renderCartItems = function() {
+            const container = document.getElementById('cartItemsContainer');
+            const emptyMsg = document.getElementById('cartEmptyMsg');
+            if (!container || !emptyMsg) return;
+            
+            container.innerHTML = '';
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+            } else {
+                emptyMsg.style.display = 'none';
+                cart.forEach((item, index) => {
+                    const div = document.createElement('div');
+                    div.className = 'cart-item';
+                    div.innerHTML = `
+                        <span class="cart-item-title">${item.title}</span>
+                        <span class="remove-cart-item" onclick="removeFromCart(${index})">Xóa</span>
+                    `;
+                    container.appendChild(div);
+                });
+            }
+        };
+
+        window.removeFromCart = function(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('xsteam_cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCartItems();
+        };
+
+        document.addEventListener('DOMContentLoaded', () => {
+            // --- Chức năng Modal Giỏ Hàng ---
+            const cartContainer = document.getElementById('cartContainer');
+            const cartModal = document.getElementById('cartModal');
+            const closeCartBtn = document.getElementById('closeCartBtn');
+
+            if (cartContainer && cartModal) {
+                cartContainer.addEventListener('click', () => {
+                    renderCartItems();
+                    cartModal.style.display = 'flex';
+                });
+                if (closeCartBtn) {
+                    closeCartBtn.addEventListener('click', () => { cartModal.style.display = 'none'; });
+                }
+                cartModal.addEventListener('click', (e) => {
+                    if (e.target === cartModal) cartModal.style.display = 'none';
+                });
+            }
+
+            // --- Chức năng Ẩn/Hiện thanh Header khi cuộn trang ---
+            let lastScrollTop = 0;
+            const globalHeader = document.querySelector('.global-header');
+
+            window.addEventListener('scroll', () => {
+                let scrollTop = window.scrollY || document.documentElement.scrollTop;
+                if (scrollTop > lastScrollTop && scrollTop > 150) {
+                    if (globalHeader) globalHeader.classList.add('hidden');
+                } else {
+                    if (globalHeader) globalHeader.classList.remove('hidden');
+                }
+                lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+            });
+        });
+    </script>
+</body>
+</html>

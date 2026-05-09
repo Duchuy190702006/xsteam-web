@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hỗ trợ - xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .support-container {
+            max-width: 900px;
+            margin: 40px auto;
+            color: #c7d5e0;
+            min-height: 60vh;
+        }
+        .support-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        .support-header h1 {
+            color: #fff;
+            font-size: 32px;
+            font-weight: 300;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+        }
+        .support-search {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        .support-search input {
+            width: 100%;
+            max-width: 500px;
+            padding: 15px 20px;
+            font-size: 16px;
+            border: 1px solid #32353c;
+            border-radius: 3px 0 0 3px;
+            background: rgba(0,0,0,0.2);
+            color: #fff;
+            outline: none;
+        }
+        .support-search input:focus {
+            border-color: #66c0f4;
+            background: rgba(0,0,0,0.4);
+        }
+        .support-search button {
+            padding: 15px 25px;
+            background: #2a475e;
+            color: #fff;
+            border: none;
+            border-radius: 0 3px 3px 0;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background 0.2s;
+        }
+        .support-search button:hover {
+            background: #66c0f4;
+            color: #171a21;
+        }
+        .support-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-top: 40px;
+        }
+        .support-card {
+            background: rgba(0,0,0,0.3);
+            border: 1px solid #2a475e;
+            border-radius: 4px;
+            padding: 25px;
+            display: flex;
+            align-items: center;
+            gap: 20px;
+            cursor: pointer;
+            transition: all 0.2s;
+            text-decoration: none;
+        }
+        .support-card:hover {
+            background: #2a475e;
+            border-color: #66c0f4;
+            transform: translateY(-3px);
+        }
+        .support-icon {
+            font-size: 36px;
+        }
+        .support-info h3 {
+            margin: 0 0 5px 0;
+            color: #fff;
+            font-size: 18px;
+        }
+        .support-info p {
+            margin: 0;
+            font-size: 14px;
+            color: #8f98a0;
+        }
+        .recent-purchases {
+            margin-top: 50px;
+            background: rgba(0,0,0,0.2);
+            padding: 20px;
+            border-radius: 4px;
+        }
+        .recent-purchases h2 {
+            color: #fff;
+            font-size: 20px;
+            margin-top: 0;
+            border-bottom: 1px solid #2a475e;
+            padding-bottom: 10px;
+        }
+        .recent-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .recent-item:hover {
+            background: rgba(255,255,255,0.05);
+        }
+        .recent-item img {
+            width: 120px;
+            height: 56px;
+            object-fit: cover;
+            border-radius: 2px;
+        }
+        .recent-item-title {
+            color: #66c0f4;
+            font-size: 16px;
+            font-weight: bold;
+        }
+        .recent-item-date {
+            color: #8f98a0;
+            font-size: 13px;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+            <div class="header-actions">
+                <a href="index.htm" class="install-button">Trở về Cửa hàng</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="support-container">
+        <div class="support-header">
+            <h1>Hỗ trợ xsteam</h1>
+            <p style="font-size: 16px; color: #8f98a0;">Bạn cần giúp đỡ về vấn đề gì?</p>
+            <div class="support-search">
+                <input type="text" placeholder="Tìm kiếm vấn đề bạn đang gặp phải...">
+                <button onclick="alert('Hệ thống cơ sở dữ liệu hỗ trợ đang được cập nhật!')">Tìm kiếm</button>
+            </div>
+        </div>
+
+        <div class="support-grid">
+            <a href="javascript:void(0);" class="support-card" onclick="alert('Đang gửi yêu cầu hỗ trợ Trò chơi...')">
+                <div class="support-icon">🎮</div>
+                <div class="support-info">
+                    <h3>Trò chơi, Phần mềm, v.v.</h3>
+                    <p>Lỗi trò chơi, nội dung tải thêm (DLC) và hoàn tiền</p>
+                </div>
+            </a>
+            <a href="javascript:void(0);" class="support-card" onclick="alert('Đang chuyển đến Quản lý Giao dịch...')">
+                <div class="support-icon">🛒</div>
+                <div class="support-info">
+                    <h3>Giao dịch mua</h3>
+                    <p>Lỗi thanh toán, nạp thẻ quà tặng và lịch sử giao dịch</p>
+                </div>
+            </a>
+            <a href="javascript:void(0);" class="support-card" onclick="alert('Đang chuyển đến Cài đặt Tài khoản...')">
+                <div class="support-icon">👤</div>
+                <div class="support-info">
+                    <h3>Tài khoản của tôi</h3>
+                    <p>Quên mật khẩu, khôi phục tài khoản bị đánh cắp</p>
+                </div>
+            </a>
+            <a href="javascript:void(0);" class="support-card" onclick="alert('Đang chuyển đến Kỹ thuật...')">
+                <div class="support-icon">⚙️</div>
+                <div class="support-info">
+                    <h3>Cài đặt và Lỗi kết nối</h3>
+                    <p>Lỗi tải xuống chậm, không thể kết nối máy chủ</p>
+                </div>
+            </a>
+        </div>
+
+        <div class="recent-purchases" id="recentPurchasesSection" style="display: none;">
+            <h2>Sản phẩm liên quan gần đây</h2>
+            <div id="recentPurchasesList"></div>
+        </div>
+    </div>
+
+    <script>
+        // Đọc Giỏ hàng (giả lập làm dữ liệu Lịch sử xem/mua) để hiển thị cho sinh động
+        document.addEventListener('DOMContentLoaded', () => {
+            const cart = JSON.parse(localStorage.getItem('xsteam_cart')) || [];
+            const recentSection = document.getElementById('recentPurchasesSection');
+            const recentList = document.getElementById('recentPurchasesList');
+
+            if (cart.length > 0) {
+                recentSection.style.display = 'block';
+                const localGamesDatabase = [
+                    { id: "1", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1142710/capsule_231x87.jpg" },
+                    { id: "2", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/capsule_231x87.jpg" },
+                    { id: "3", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2300320/5e70c9e0c96fd0bec13d1f25faa46bd709a19b8b/capsule_616x353.jpg?t=1775646645" },
+                    { id: "4", thumb: "https://gaming-cdn.com/images/products/14769/orig/cyberpunk-2077-ultimate-edition-ultimate-edition-pc-game-gog-com-cover.jpg?v=1748447646" },
+                    { id: "5", thumb: "https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/YMUoJUYNX0xWk6eTKuZLr5Iw.jpg" },
+                    { id: "6", thumb: "https://images.wallpapersden.com/image/download/baldur-s-gate-3-gaming-poster_bmVuZmyUmZqaraWkpJRobWllrWdma2U.jpg" },
+                    { id: "7", thumb: "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/72ce0a17215521a167c3da579db4cc48a2f7a52eacc81ad985ba20fd6817fdc2" },
+                    { id: "8", thumb: "https://cellphones.com.vn/sforum/wp-content/uploads/2021/07/gta-5-5.png" },
+                    { id: "9", thumb: "https://kamikey.com/wp-content/uploads/2025/01/red-dead-redemtion-2.jpg" },
+                    { id: "10", thumb: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg?t=1762888662" },
+                    { id: "11", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg" },
+                    { id: "12", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg" },
+                    { id: "13", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg" },
+                    { id: "14", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg" },
+                    { id: "15", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1151640/header.jpg" },
+                    { id: "16", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg" },
+                    { id: "17", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg" },
+                    { id: "18", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg" },
+                    { id: "19", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1693980/header.jpg" },
+                    { id: "20", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582010/header.jpg" },
+                    { id: "21", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/header.jpg" },
+                    { id: "22", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1462040/header.jpg" },
+                    { id: "23", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg" },
+                    { id: "24", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1623730/header.jpg" },
+                    { id: "25", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" }
+                ];
+
+                cart.slice(0, 3).forEach(item => {
+                    const game = localGamesDatabase.find(g => g.id === item.id) || { thumb: 'https://store.akamai.steamstatic.com/public/images/v6/search_icon_btn.png' };
+                    const div = document.createElement('div');
+                    div.className = 'recent-item';
+                    div.innerHTML = `
+                        <img src="${game.thumb}" alt="${item.title}">
+                        <div>
+                            <div class="recent-item-title">Tôi gặp sự cố với sản phẩm: ${item.title}</div>
+                            <div class="recent-item-date">Ngày thêm: Hôm nay</div>
+                        </div>
+                    `;
+                    div.onclick = () => window.location.href = `game.htm?id=${item.id}`;
+                    recentList.appendChild(div);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

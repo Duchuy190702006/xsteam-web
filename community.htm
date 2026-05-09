@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cộng đồng - xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .community-container {
+            max-width: 1000px;
+            margin: 40px auto;
+            color: #c7d5e0;
+            min-height: 60vh;
+        }
+        .comm-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+        .comm-header h1 {
+            color: #fff;
+            margin: 0;
+            font-size: 28px;
+            font-weight: normal;
+            text-transform: uppercase;
+        }
+        .comm-search input {
+            padding: 10px 15px;
+            border-radius: 3px;
+            border: 1px solid #32353c;
+            background: rgba(0,0,0,0.2);
+            color: #fff;
+            outline: none;
+            width: 300px;
+        }
+        .comm-search input:focus {
+            border-color: #66c0f4;
+            background: rgba(0,0,0,0.4);
+        }
+        .comm-tabs {
+            display: flex;
+            gap: 30px;
+            border-bottom: 1px solid #2a475e;
+            margin-bottom: 30px;
+        }
+        .comm-tab {
+            padding: 10px 0;
+            color: #8f98a0;
+            cursor: pointer;
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: bold;
+        }
+        .comm-tab.active {
+            color: #66c0f4;
+            border-bottom: 3px solid #66c0f4;
+        }
+        .comm-tab:hover:not(.active) {
+            color: #fff;
+        }
+        .comm-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+        .comm-card {
+            background: rgba(0,0,0,0.3);
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+            transition: transform 0.2s, box-shadow 0.2s;
+            cursor: pointer;
+        }
+        .comm-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 16px rgba(0,0,0,0.6);
+        }
+        .comm-card img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+        .comm-card-info {
+            padding: 15px;
+        }
+        .comm-title {
+            color: #fff;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 5px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+        .comm-author {
+            color: #8f98a0;
+            font-size: 13px;
+        }
+        .comm-stats {
+            display: flex;
+            gap: 15px;
+            margin-top: 10px;
+            font-size: 13px;
+            color: #66c0f4;
+        }
+        .discussion-section {
+            margin-top: 50px;
+        }
+        .discussion-section h2 {
+            color: #fff;
+            font-size: 20px;
+            margin-bottom: 20px;
+            font-weight: normal;
+            border-bottom: 1px solid #2a475e;
+            padding-bottom: 10px;
+        }
+        .disc-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.2);
+            padding: 15px 20px;
+            border-radius: 3px;
+            margin-bottom: 5px;
+            transition: background 0.2s;
+            cursor: pointer;
+        }
+        .disc-item:hover {
+            background: rgba(0,0,0,0.5);
+        }
+        .disc-title {
+            color: #fff;
+            font-size: 16px;
+            margin-bottom: 5px;
+        }
+        .disc-meta {
+            color: #8f98a0;
+            font-size: 13px;
+        }
+        .disc-meta span {
+            color: #66c0f4;
+        }
+        .disc-replies {
+            background: #2a475e;
+            padding: 5px 12px;
+            border-radius: 3px;
+            color: #fff;
+            font-size: 13px;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+            <div class="header-actions">
+                <a href="index.htm" class="install-button">Trở về Cửa hàng</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="community-container">
+        <div class="comm-header">
+            <h1>Hoạt động Cộng đồng</h1>
+            <div class="comm-search">
+                <input type="text" placeholder="Tìm kiếm người chơi, trung tâm trò chơi...">
+            </div>
+        </div>
+
+        <div class="comm-tabs">
+            <div class="comm-tab active">Tất cả</div>
+            <div class="comm-tab">Ảnh chụp màn hình</div>
+            <div class="comm-tab">Artwork</div>
+            <div class="comm-tab">Video</div>
+            <div class="comm-tab">Workshop</div>
+            <div class="comm-tab">Tin tức</div>
+        </div>
+
+        <div class="comm-grid">
+            <div class="comm-card" onclick="alert('Đang mở hình ảnh...')">
+                <img src="https://images.wallpapersden.com/image/download/baldur-s-gate-3-gaming-poster_bmVuZmyUmZqaraWkpJRobWllrWdma2U.jpg" alt="Art 1">
+                <div class="comm-card-info">
+                    <div class="comm-title">Baldur's Gate 3 - Campfire</div>
+                    <div class="comm-author">Đăng bởi: <strong>Tav</strong></div>
+                    <div class="comm-stats"><span>👍 1.2k</span><span>💬 45</span></div>
+                </div>
+            </div>
+            <div class="comm-card" onclick="alert('Đang mở hình ảnh...')">
+                <img src="https://i.ytimg.com/vi/_Rj0doE_EDM/hq720.jpg?sqp=-oaymwEhCK4FEIIDSFryq4qpAxMIARUAAAAAGAElAADIQj0AgKJD&rs=AOn4CLDUROb9a3RKeOuedr_rW1TiS9oJ5A" alt="Art 2">
+                <div class="comm-card-info">
+                    <div class="comm-title">Night City Vibes</div>
+                    <div class="comm-author">Đăng bởi: <strong>V</strong></div>
+                    <div class="comm-stats"><span>👍 856</span><span>💬 23</span></div>
+                </div>
+            </div>
+            <div class="comm-card" onclick="alert('Đang mở hình ảnh...')">
+                <img src="https://i0.wp.com/thegemsbok.com/wp-content/uploads/2022/04/Elden-Ring-screenshot-with-draconic-tree-sentinel.png?fit=722%2C406&ssl=1" alt="Art 3">
+                <div class="comm-card-info">
+                    <div class="comm-title">Draconic Tree Sentinel</div>
+                    <div class="comm-author">Đăng bởi: <strong>Tarnished</strong></div>
+                    <div class="comm-stats"><span>👍 2.1k</span><span>💬 108</span></div>
+                </div>
+            </div>
+            <div class="comm-card" onclick="alert('Đang mở hình ảnh...')">
+                <img src="https://kamikey.com/wp-content/uploads/2025/01/ghosts-of-tsushima-3.jpg" alt="Art 4">
+                <div class="comm-card-info">
+                    <div class="comm-title">Samurai Sunset</div>
+                    <div class="comm-author">Đăng bởi: <strong>Jin_Sakai</strong></div>
+                    <div class="comm-stats"><span>👍 3.4k</span><span>💬 210</span></div>
+                </div>
+            </div>
+            <div class="comm-card" onclick="alert('Đang mở hình ảnh...')">
+                <img src="https://hoanghamobile.com/tin-tuc/wp-content/uploads/2025/07/palworld-tieng-viet.jpg" alt="Art 5">
+                <div class="comm-card-info">
+                    <div class="comm-title">My first base!</div>
+                    <div class="comm-author">Đăng bởi: <strong>PalMaster</strong></div>
+                    <div class="comm-stats"><span>👍 512</span><span>💬 12</span></div>
+                </div>
+            </div>
+            <div class="comm-card" onclick="alert('Đang mở hình ảnh...')">
+                <img src="https://motionbgs.com/media/6470/black-myth-wukong.jpg" alt="Art 6">
+                <div class="comm-card-info">
+                    <div class="comm-title">Wukong's Destiny</div>
+                    <div class="comm-author">Đăng bởi: <strong>DestinedOne</strong></div>
+                    <div class="comm-stats"><span>👍 4.5k</span><span>💬 320</span></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="discussion-section">
+            <h2>Thảo luận nổi bật</h2>
+            <div class="disc-item" onclick="alert('Đang mở bài viết...')"><div><div class="disc-title">Bản cập nhật Patch 2.1 cho Cyberpunk 2077 đã ra mắt!</div><div class="disc-meta">Trong <span>Cyberpunk 2077</span> - Đăng bởi CD PROJEKT RED - 2 giờ trước</div></div><div class="disc-replies">452 Phản hồi</div></div>
+            <div class="disc-item" onclick="alert('Đang mở bài viết...')"><div><div class="disc-title">Hướng dẫn build đội hình tốt nhất cho Act 2</div><div class="disc-meta">Trong <span>Baldur's Gate 3</span> - Đăng bởi D&D_Master - 5 giờ trước</div></div><div class="disc-replies">128 Phản hồi</div></div>
+            <div class="disc-item" onclick="alert('Đang mở bài viết...')"><div><div class="disc-title">Làm sao để đánh bại Malenia? Cần lời khuyên!</div><div class="disc-meta">Trong <span>Elden Ring</span> - Đăng bởi HelpMePls - 12 giờ trước</div></div><div class="disc-replies">89 Phản hồi</div></div>
+            <div class="disc-item" onclick="alert('Đang mở bài viết...')"><div><div class="disc-title">Tìm đồng đội leo rank CS2 tối nay (Nova 3)</div><div class="disc-meta">Trong <span>Counter-Strike 2</span> - Đăng bởi RushB_Cyka - 1 ngày trước</div></div><div class="disc-replies">15 Phản hồi</div></div>
+        </div>
+    </div>
+
+    <footer class="main-footer" style="margin-top: 60px;">
+        <div class="nav-content"><div class="footer-rule"></div><div class="footer-text"><p>&copy; 2024 xsteam. Mọi quyền được bảo lưu.</p></div></div>
+    </footer>
+</body>
+</html>

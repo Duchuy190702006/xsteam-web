@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tin tức trò chơi - xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .news-container { max-width: 1000px; margin: 40px auto; color: #c7d5e0; min-height: 60vh; }
+        .news-header-title { color: #fff; font-size: 28px; text-transform: uppercase; font-weight: 300; border-bottom: 2px solid #2a475e; padding-bottom: 10px; margin-bottom: 30px; letter-spacing: 1px; }
+        .news-grid { display: grid; grid-template-columns: 2fr 1fr; gap: 30px; }
+        .news-main { display: flex; flex-direction: column; gap: 20px; }
+        
+        .news-card { background: rgba(0,0,0,0.3); border-radius: 4px; border: 1px solid #2a475e; overflow: hidden; transition: transform 0.2s, box-shadow 0.2s; cursor: pointer; text-decoration: none; display: block; }
+        .news-card:hover { transform: translateY(-3px); box-shadow: 0 8px 15px rgba(0,0,0,0.5); background: #2a475e; border-color: #66c0f4; }
+        .news-card img { width: 100%; height: 300px; object-fit: cover; }
+        
+        .news-card.small { display: flex; height: 140px; }
+        .news-card.small img { width: 240px; height: 100%; }
+        
+        .news-info { padding: 20px; display: flex; flex-direction: column; justify-content: center; }
+        .news-game-name { color: #66c0f4; font-size: 13px; font-weight: bold; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 1px; }
+        .news-title { color: #fff; font-size: 22px; margin: 0 0 10px 0; line-height: 1.3; font-weight: normal; }
+        .news-card.small .news-title { font-size: 18px; margin-bottom: 5px; }
+        .news-date { color: #8f98a0; font-size: 12px; margin-bottom: 12px; display: flex; align-items: center; gap: 5px; }
+        .news-snippet { color: #acb2b8; font-size: 14px; line-height: 1.5; margin: 0; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+        
+        .news-sidebar { background: rgba(0,0,0,0.2); padding: 25px; border-radius: 4px; height: fit-content; border: 1px solid #111a24; }
+        .sidebar-title { color: #fff; font-size: 18px; margin-top: 0; margin-bottom: 20px; text-transform: uppercase; font-weight: normal; border-bottom: 1px solid #2a475e; padding-bottom: 10px; }
+        .event-item { margin-bottom: 20px; border-left: 3px solid #66c0f4; padding-left: 15px; cursor: pointer; transition: border-color 0.2s; }
+        .event-item:hover { border-color: #fff; }
+        .event-title { color: #fff; font-size: 15px; font-weight: bold; margin-bottom: 5px; transition: color 0.2s; }
+        .event-item:hover .event-title { color: #66c0f4; }
+        .event-date { color: #8f98a0; font-size: 13px; }
+    </style>
+</head>
+<body>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+            <div class="header-actions">
+                <div class="cart-container" id="cartContainer">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="index.htm" class="install-button">Trở về Cửa hàng</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="news-container">
+        <h1 class="news-header-title">Trung tâm Tin Tức</h1>
+        
+        <div class="news-grid">
+            <!-- Cột nội dung chính -->
+            <div class="news-main">
+                <!-- Bài báo lớn nổi bật -->
+                <a href="javascript:void(0);" class="news-card" onclick="alert('Đang mở bài viết...')">
+                    <img src="https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/644eb087007768417a847e52c38eeaf34b57fd12/page_bg_raw.jpg?t=1769690377" alt="Cyberpunk 2077 Update">
+                    <div class="news-info">
+                        <div class="news-game-name">Cyberpunk 2077</div>
+                        <h2 class="news-title">Bản cập nhật Patch 2.1 chính thức ra mắt - Tàu điện ngầm, xe cộ mới và hơn thế nữa!</h2>
+                        <div class="news-date">📅 2 giờ trước - Đăng bởi CD PROJEKT RED</div>
+                        <p class="news-snippet">Bản cập nhật lớn cuối cùng của năm đã hạ cánh xuống Night City. Hãy trải nghiệm hệ thống tàu điện ngầm NCART hoàn toàn mới, các cuộc đua xe mở rộng, cải tiến boss fight Adam Smasher và hàng loạt thay đổi về kỹ thuật.</p>
+                    </div>
+                </a>
+
+                <!-- Các bài báo nhỏ -->
+                <a href="javascript:void(0);" class="news-card small" onclick="alert('Đang mở bài viết...')">
+                    <img src="https://images.wallpapersden.com/image/download/baldur-s-gate-3-gaming-poster_bmVuZmyUmZqaraWkpJRobWllrWdma2U.jpg" alt="Baldur's Gate 3">
+                    <div class="news-info">
+                        <div class="news-game-name">Baldur's Gate 3</div>
+                        <h2 class="news-title">Hotfix #15 giải quyết các lỗi sập game và tối ưu hóa bộ nhớ</h2>
+                        <div class="news-date">📅 Hôm qua</div>
+                        <p class="news-snippet">Larian Studios vừa tung ra bản vá nóng nhằm khắc phục các vấn đề liên quan đến giật lag trong Act 3 và điều chỉnh lại cân bằng cho class Paladin.</p>
+                    </div>
+                </a>
+
+                <a href="javascript:void(0);" class="news-card small" onclick="alert('Đang mở bài viết...')">
+                    <img src="https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg" alt="Counter Strike 2">
+                    <div class="news-info">
+                        <div class="news-game-name">Counter-Strike 2</div>
+                        <h2 class="news-title">Ghi chú phát hành: Cập nhật hệ thống Anti-Cheat và bản đồ Inferno</h2>
+                        <div class="news-date">📅 2 ngày trước</div>
+                        <p class="news-snippet">Một làn sóng ban nick mới đã được thực hiện. Đồng thời map Inferno đã được chỉnh sửa lại ánh sáng để giúp người chơi dễ nhìn thấy mục tiêu hơn ở khu vực Banana.</p>
+                    </div>
+                </a>
+
+                <a href="javascript:void(0);" class="news-card small" onclick="alert('Đang mở bài viết...')">
+                    <img src="https://hoanghamobile.com/tin-tuc/wp-content/uploads/2025/07/palworld-tieng-viet.jpg" alt="Palworld">
+                    <div class="news-info">
+                        <div class="news-game-name">Palworld</div>
+                        <h2 class="news-title">Lộ trình cập nhật năm 2024: Đảo mới, Pal mới và chế độ PvP</h2>
+                        <div class="news-date">📅 3 ngày trước</div>
+                        <p class="news-snippet">Pocketpair vừa công bố Roadmap đầy hứa hẹn cho Palworld, hứa hẹn sẽ mang tới những hòn đảo hoàn toàn mới cùng chế độ đấu trường được mong đợi từ lâu.</p>
+                    </div>
+                </a>
+            </div>
+
+            <!-- Cột Sidebar bên phải -->
+            <div class="news-sidebar">
+                <h3 class="sidebar-title">Sự kiện sắp tới</h3>
+                <div class="event-item" onclick="alert('Xem chi tiết sự kiện!')">
+                    <div class="event-title">Lễ hội Trò chơi xsteam (Next Fest)</div>
+                    <div class="event-date">⏰ 15 Tháng 6 - 22 Tháng 6</div>
+                </div>
+                <div class="event-item" onclick="alert('Xem chi tiết sự kiện!')">
+                    <div class="event-title">Sự kiện Giảm giá Mùa Hè</div>
+                    <div class="event-date">⏰ 29 Tháng 6 - 13 Tháng 7</div>
+                </div>
+                <div class="event-item" onclick="alert('Xem chi tiết sự kiện!')">
+                    <div class="event-title">Giải đấu CS2 Major Copenhagen</div>
+                    <div class="event-date">⏰ 1 Tháng 10 - 15 Tháng 10</div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="nav-content"><div class="footer-rule"></div><div class="footer-text"><p>&copy; 2024 xsteam. Mọi quyền được bảo lưu.</p></div></div>
+    </footer>
+
+    <script>
+        // Khởi tạo hiển thị giỏ hàng
+        let cart = JSON.parse(localStorage.getItem('xsteam_cart')) || [];
+        const countEl = document.getElementById('cartCount');
+        if (countEl) { countEl.textContent = cart.length; countEl.style.display = cart.length > 0 ? 'inline-block' : 'none'; }
+
+        // Click Giỏ hàng chuyển trang
+        const cartContainer = document.getElementById('cartContainer');
+        if (cartContainer) cartContainer.addEventListener('click', () => { window.location.href = 'cart.htm'; });
+
+        // --- Chức năng Ẩn/Hiện thanh Header khi cuộn trang ---
+        let lastScrollTop = 0;
+        const globalHeader = document.querySelector('.global-header');
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.scrollY || document.documentElement.scrollTop;
+            if (globalHeader) globalHeader.classList[scrollTop > lastScrollTop && scrollTop > 150 ? 'add' : 'remove']('hidden');
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+    </script>
+</body>
+</html>

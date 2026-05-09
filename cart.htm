@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Giỏ Hàng - xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+            <div class="header-actions">
+                <div class="cart-container" id="cartContainer">
+                    <span class="cart-icon">🛒</span>
+                    <span class="cart-count" id="cartCount">0</span>
+                </div>
+                <a href="index.htm" class="install-button">Trở về Cửa hàng</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="cart-page-container">
+        <h1 class="cart-page-header">GIỎ HÀNG CỦA BẠN</h1>
+        <div id="cartPageItems"></div>
+        <div id="cartPageEmpty" style="display: none; text-align: center; color: #8f98a0; font-size: 18px; margin-top: 50px;">
+            Giỏ hàng của bạn đang trống.<br>
+            <a href="index.htm" style="color: #66c0f4; text-decoration: underline; margin-top: 10px; display: inline-block;">Tiếp tục mua sắm</a>
+        </div>
+        <div id="cartPageTotalContainer" class="cart-total-container" style="display: none;">
+            <div class="cart-total-text">Tổng tiền dự tính: <strong id="cartPageTotal" style="color: #66c0f4;">0đ</strong></div>
+            <div class="cart-buttons">
+                <button class="cart-clear-btn" onclick="clearCartPage()">Làm trống</button>
+                <a href="index.htm" class="cart-continue-btn">Tiếp tục mua sắm</a>
+                <button class="cart-checkout-btn" onclick="alert('Tính năng thanh toán đang phát triển!')">Tiếp tục tới Thanh toán</button>
+            </div>
+        </div>
+    </div>
+
+    <footer class="main-footer">
+        <div class="nav-content">
+            <div class="footer-rule"></div>
+            <div class="footer-text">
+                <p>&copy; 2024 xsteam. Mọi quyền được bảo lưu.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Dữ liệu dùng để dò tìm hình ảnh và giá gốc
+        const localGamesDatabase = [
+            { id: "1", title: "Outworld Station", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1142710/capsule_231x87.jpg", finalPrice: "199.000đ" },
+            { id: "2", title: "Adorable Adventures", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/413150/capsule_231x87.jpg", finalPrice: "360.000đ" },
+            { id: "3", title: "Farming Simulator 25", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2300320/5e70c9e0c96fd0bec13d1f25faa46bd709a19b8b/capsule_616x353.jpg?t=1775646645", finalPrice: "570.000đ" },
+            { id: "4", title: "Cyberpunk 2077", thumb: "https://gaming-cdn.com/images/products/14769/orig/cyberpunk-2077-ultimate-edition-ultimate-edition-pc-game-gog-com-cover.jpg?v=1748447646", finalPrice: "495.000đ" },
+            { id: "5", title: "Elden Ring", thumb: "https://image.api.playstation.com/vulcan/ap/rnd/202110/2000/YMUoJUYNX0xWk6eTKuZLr5Iw.jpg", finalPrice: "559.000đ" },
+            { id: "6", title: "Baldur's Gate 3", thumb: "https://images.wallpapersden.com/image/download/baldur-s-gate-3-gaming-poster_bmVuZmyUmZqaraWkpJRobWllrWdma2U.jpg", finalPrice: "891.000đ" },
+            { id: "7", title: "Hogwarts Legacy", thumb: "https://assets.nintendo.com/image/upload/q_auto/f_auto/store/software/switch/70010000014724/72ce0a17215521a167c3da579db4cc48a2f7a52eacc81ad985ba20fd6817fdc2", finalPrice: "630.000đ" },
+            { id: "8", title: "Grand Theft Auto V", thumb: "https://cellphones.com.vn/sforum/wp-content/uploads/2021/07/gta-5-5.png", finalPrice: "129.500đ" },
+            { id: "9", title: "Red Dead Redemption 2", thumb: "https://kamikey.com/wp-content/uploads/2025/01/red-dead-redemtion-2.jpg", finalPrice: "330.000đ" },
+            { id: "10", title: "Sekiro: Shadows Die Twice", thumb: "https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/814380/capsule_616x353.jpg?t=1762888662", finalPrice: "645.000đ" },
+            { id: "11", title: "Black Myth: Wukong", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2358720/header.jpg", finalPrice: "1.299.000đ" },
+            { id: "12", title: "God of War Ragnarök", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2322010/header.jpg", finalPrice: "1.499.000đ" },
+            { id: "13", title: "Ghost of Tsushima DIRECTOR'S CUT", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2215430/header.jpg", finalPrice: "1.490.000đ" },
+            { id: "14", title: "The Witcher 3: Wild Hunt", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/292030/header.jpg", finalPrice: "800.000đ" },
+            { id: "15", title: "Horizon Zero Dawn Complete Edition", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1151640/header.jpg", finalPrice: "1.150.000đ" },
+            { id: "16", title: "Marvel’s Spider-Man Remastered", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1817070/header.jpg", finalPrice: "1.399.000đ" },
+            { id: "17", title: "Persona 5 Royal", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1687950/header.jpg", finalPrice: "1.490.000đ" },
+            { id: "18", title: "Resident Evil 4", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/2050650/header.jpg", finalPrice: "761.000đ" },
+            { id: "19", title: "Dead Space", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1693980/header.jpg", finalPrice: "495.000đ" },
+            { id: "20", title: "Monster Hunter: World", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/582010/header.jpg", finalPrice: "231.000đ" },
+            { id: "21", title: "Devil May Cry 5", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/601150/header.jpg", finalPrice: "231.000đ" },
+            { id: "22", title: "Final Fantasy VII Remake Intergrade", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1462040/header.jpg", finalPrice: "899.500đ" },
+            { id: "23", title: "Helldivers 2", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/553850/header.jpg", finalPrice: "999.000đ" },
+            { id: "24", title: "Palworld", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1623730/header.jpg", finalPrice: "346.500đ" },
+            { id: "25", title: "Counter-Strike 2", thumb: "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/730/header.jpg", finalPrice: "Miễn phí" }
+        ];
+
+        let cart = JSON.parse(localStorage.getItem('xsteam_cart')) || [];
+        function updateCartCount() {
+            const countEl = document.getElementById('cartCount');
+            if (countEl) {
+                countEl.textContent = cart.length;
+                countEl.style.display = cart.length > 0 ? 'inline-block' : 'none';
+            }
+        }
+        updateCartCount();
+
+        function parsePrice(priceStr) {
+            if (!priceStr || priceStr.toLowerCase() === 'miễn phí') return 0;
+            return parseInt(priceStr.replace(/\D/g, '')) || 0;
+        }
+
+        function renderCartPage() {
+            const container = document.getElementById('cartPageItems');
+            const emptyMsg = document.getElementById('cartPageEmpty');
+            const totalContainer = document.getElementById('cartPageTotalContainer');
+            const totalEl = document.getElementById('cartPageTotal');
+
+            container.innerHTML = '';
+            if (cart.length === 0) {
+                emptyMsg.style.display = 'block';
+                totalContainer.style.display = 'none';
+                return;
+            }
+            
+            emptyMsg.style.display = 'none';
+            totalContainer.style.display = 'block';
+            let total = 0;
+            
+            cart.forEach((item, index) => {
+                const game = localGamesDatabase.find(g => g.id === item.id) || { title: item.title, thumb: 'https://store.akamai.steamstatic.com/public/images/v6/search_icon_btn.png', finalPrice: '0đ' };
+                total += parsePrice(game.finalPrice);
+
+                const div = document.createElement('div');
+                div.className = 'cart-page-item';
+                div.innerHTML = `
+                    <img src="${game.thumb}" alt="${game.title}">
+                    <div class="cart-page-info">
+                        <div class="cart-page-title">${game.title}</div>
+                    </div>
+                    <div class="cart-page-actions">
+                        <div class="cart-page-price">${game.finalPrice}</div>
+                        <button class="cart-page-remove" onclick="removeFromCartPage(${index})">Xóa</button>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+            
+            totalEl.textContent = total > 0 ? total.toLocaleString('vi-VN') + 'đ' : 'Miễn phí';
+        }
+
+        window.removeFromCartPage = function(index) {
+            cart.splice(index, 1);
+            localStorage.setItem('xsteam_cart', JSON.stringify(cart));
+            updateCartCount();
+            renderCartPage();
+        };
+
+        window.clearCartPage = function() {
+            if (confirm('Bạn có chắc chắn muốn xóa toàn bộ trò chơi khỏi giỏ hàng không?')) {
+                cart = [];
+                localStorage.setItem('xsteam_cart', JSON.stringify(cart));
+                updateCartCount();
+                renderCartPage();
+            }
+        };
+
+        renderCartPage();
+
+        // --- Chức năng Ẩn/Hiện thanh Header khi cuộn trang ---
+        let lastScrollTop = 0;
+        const globalHeader = document.querySelector('.global-header');
+        const storeNav = document.querySelector('.store-nav');
+
+        window.addEventListener('scroll', () => {
+            let scrollTop = window.scrollY || document.documentElement.scrollTop;
+            if (scrollTop > lastScrollTop && scrollTop > 150) {
+                if (globalHeader) globalHeader.classList.add('hidden');
+                if (storeNav) storeNav.classList.add('hidden');
+            } else {
+                if (globalHeader) globalHeader.classList.remove('hidden');
+                if (storeNav) storeNav.classList.remove('hidden');
+            }
+            lastScrollTop = scrollTop <= 0 ? 0 : scrollTop;
+        });
+    </script>
+</body>
+</html>

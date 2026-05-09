@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Đăng nhập - xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Đưa form ra chính giữa màn hình theo cả 2 chiều */
+        .login-page-wrapper {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: calc(100vh - 80px);
+        }
+        .login-box {
+            background: linear-gradient(135deg, #1b2838 0%, #171a21 100%);
+            width: 100%;
+            max-width: 400px;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
+            border: 1px solid #2a475e;
+            animation: modalFadeIn 0.3s ease-out;
+        }
+        .login-box h2 { color: #fff; margin-top: 0; font-size: 24px; text-align: center; text-transform: uppercase; margin-bottom: 30px; }
+        
+        /* Lớp ảnh nền mờ đằng sau toàn bộ trang */
+        .login-page-bg {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: url('https://shared.akamai.steamstatic.com/store_item_assets/steam/apps/1091500/644eb087007768417a847e52c38eeaf34b57fd12/page_bg_raw.jpg?t=1769690377') no-repeat center center;
+            background-size: cover;
+            filter: blur(8px) brightness(0.4); /* Làm mờ 8px và tối đi 60% */
+            z-index: -1; /* Đẩy xuống lớp dưới cùng */
+        }
+    </style>
+</head>
+<body>
+    <div class="login-page-bg"></div>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">steam</span></span>
+            </a>
+        </div>
+    </header>
+
+    <div class="login-page-wrapper">
+        <div class="login-box">
+            <h2>Đăng Nhập</h2>
+            <form id="loginForm" class="login-form">
+                <input type="text" id="username" class="login-input" placeholder="Tên tài khoản xsteam" required autocomplete="off">
+                <input type="password" id="password" class="login-input" placeholder="Mật khẩu" required>
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 20px;">
+                    <label style="font-size: 13px; color: #8f98a0;"><input type="checkbox"> Ghi nhớ tôi</label>
+                    <button type="submit" class="btn-login">Đăng nhập</button>
+                </div>
+            </form>
+            <div class="register-section">
+                <div class="register-text">Lần đầu tiên đến với xsteam?</div>
+                <a href="#" class="btn-register" onclick="alert('Tính năng Tạo tài khoản đang phát triển!')">Tạo tài khoản miễn phí</a>
+            </div>
+        </div>
+    </div>
+
+    <script src="xsteam.js"></script>
+</body>
+</html>

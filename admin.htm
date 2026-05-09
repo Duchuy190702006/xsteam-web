@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quản trị xsteam</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .admin-container { max-width: 1000px; margin: 40px auto; color: #c7d5e0; }
+        .admin-box { background: #171a21; padding: 20px; border-radius: 5px; margin-bottom: 20px; }
+        .admin-box h2 { color: #fff; margin-top: 0; margin-bottom: 20px; }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; color: #66c0f4; font-size: 14px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px; background: #316282; border: 1px solid #111a24; color: #fff; border-radius: 3px; box-sizing: border-box; }
+        .form-group input::placeholder { color: #8ca2ad; }
+        .btn { background: #5c7e10; color: #e5e4dc; padding: 10px 20px; border: none; cursor: pointer; border-radius: 3px; font-weight: bold; }
+        .btn:hover { background: #6b9112; color: #fff; }
+        .btn-danger { background: #a00; padding: 5px 10px; font-size: 12px; }
+        .btn-danger:hover { background: #c00; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { padding: 12px; border: 1px solid #2a475e; text-align: left; font-size: 14px; }
+        th { background: #2a475e; color: #fff; }
+        tr:nth-child(even) { background: rgba(0,0,0,0.2); }
+    </style>
+</head>
+<body>
+    <header class="global-header">
+        <div class="nav-content">
+            <a href="index.htm" class="logo">
+                <img src="logo.png" alt="xsteam Logo">
+                <span><span class="text-blue">x</span><span class="text-orange">admin</span></span>
+            </a>
+            <div class="header-actions">
+                <a href="index.htm" class="install-button">Trở về Cửa hàng</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="admin-container">
+        <div class="admin-box">
+            <h2>Thêm Game Mới</h2>
+            <form id="addGameForm">
+                <div class="form-group">
+                    <label>ID Game (VD: 23 - Số này không được trùng lặp)</label>
+                    <input type="text" id="gId" required>
+                </div>
+                <div class="form-group">
+                    <label>Tên Game</label>
+                    <input type="text" id="gTitle" required>
+                </div>
+                <div class="form-group">
+                    <label>Link Ảnh Thumbnail (Ảnh hình chữ nhật nhỏ)</label>
+                    <input type="text" id="gThumb" required>
+                </div>
+                <div class="form-group">
+                    <label>Giá hiển thị (VD: 990.000đ hoặc Miễn phí)</label>
+                    <input type="text" id="gFinalPrice" required>
+                </div>
+                <div class="form-group">
+                    <label>Đánh giá (VD: Rất tích cực (10.000))</label>
+                    <input type="text" id="gRating">
+                </div>
+                <div class="form-group">
+                    <label>Mô tả ngắn về trò chơi</label>
+                    <textarea id="gDesc" rows="3"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>Link Youtube Trailer (Nhúng/Embed link, VD: https://www.youtube.com/embed/qIcTM8WXFjk)</label>
+                    <input type="text" id="gTrailer" placeholder="Có thể bỏ trống">
+                </div>
+                <div class="form-group">
+                    <label>Thể loại Tags (Cách nhau bằng dấu phẩy)</label>
+                    <input type="text" id="gTags" placeholder="Hành động, Nhập vai, Viễn tưởng">
+                </div>
+                <div class="form-group">
+                    <label>Hiển thị ở danh sách nào? (list-new, list-topsellers, list-popular, list-offers)</label>
+                    <input type="text" id="gTabs" placeholder="list-new, list-popular" required>
+                </div>
+                <button type="submit" class="btn">Lưu Game Lên Đám Mây</button>
+            </form>
+        </div>
+
+        <div class="admin-box">
+            <h2>Danh sách Game Trực Tuyến</h2>
+            <table>
+                <thead>
+                    <tr><th>ID</th><th>Hình ảnh</th><th>Tên Game</th><th>Giá</th><th>Hành động</th></tr>
+                </thead>
+                <tbody id="gamesTableBody"></tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.1/firebase-firestore-compat.js"></script>
+    <script src="admin.js"></script>
+</body>
+</html>
